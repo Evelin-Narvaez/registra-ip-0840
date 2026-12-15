@@ -842,29 +842,46 @@ function Galeria() {
 
             </div>
 
-            {/* ACCIONES DEL MODAL */}
-            <div className="galeria-modal-acciones">
 
-              <button
-                type="button"
-                className="galeria-ver-detalle"
-                onClick={() => setSeleccionada(null)}
-              >
-                Cerrar
-              </button>
+{/* ACCIONES DEL MODAL */}
+<div className="galeria-modal-acciones">
 
-              <button
-                type="button"
-                className="galeria-btn-certificado"
-                disabled={descargandoFolio === seleccionada.folio}
-                onClick={() => descargarCertificado(seleccionada)}
-              >
-                {descargandoFolio === seleccionada.folio
-                  ? "Generando PDF..."
-                  : "↓ Descargar certificado PDF"}
-              </button>
+  <button
+    type="button"
+    className="galeria-ver-detalle"
+    onClick={() => setSeleccionada(null)}
+  >
+    Cerrar
+  </button>
 
-            </div>
+  <button
+    type="button"
+    className="galeria-btn-certificado"
+    disabled={descargandoFolio === seleccionada.folio}
+    onClick={() => descargarCertificado(seleccionada)}
+  >
+    {descargandoFolio === seleccionada.folio
+      ? "Generando PDF..."
+      : "↓ Descargar certificado PDF"}
+  </button>
+
+
+<button
+  type="button"
+  className="galeria-btn-comparar"
+  onClick={() => {
+    const folio = seleccionada.folio;
+    setSeleccionada(null);
+    navigate(`/comparador/${folio}`);
+  }}
+>
+  <span className="icono-comparar">⇄</span>
+  Analizar similitud
+</button>
+
+
+</div>
+
 
           </section>
 

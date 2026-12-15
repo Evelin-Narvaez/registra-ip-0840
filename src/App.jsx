@@ -13,6 +13,8 @@ import Dashboard from "./pages/Dashboard";
 import RegistrarObra from "./pages/RegistrarObra";
 import RutaProtegida from "./components/RutaProtegida";
 import Galeria from "./pages/Galeria";
+import ComparadorSimilitud from "./pages/ComparadorSimilitud";
+import ReportarPlagio from "./pages/ReportarPlagio";
 
 function App() {
   return (
@@ -50,6 +52,24 @@ function App() {
               </RutaProtegida>
             }
           />
+
+            <Route
+              path="/comparador/:folio"
+              element={
+                <RutaProtegida>
+                  <ComparadorSimilitud />
+                </RutaProtegida>
+              }
+            />
+
+            <Route
+              path="/reportar-plagio"
+              element={
+                <RutaProtegida>
+                  <ReportarPlagio />
+                </RutaProtegida>
+              }
+            />
 
         <Route
           path="*"

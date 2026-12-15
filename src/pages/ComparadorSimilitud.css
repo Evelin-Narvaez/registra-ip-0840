@@ -1,0 +1,360 @@
+
+/* ==========================================
+   COMPARADOR DE SIMILITUD ENTRE OBRAS
+========================================== */
+
+.comparador-contenedor {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.comparador-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.comparador-superior {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.comparador-encabezado h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #1e293b;
+}
+
+.comparador-encabezado p:not(.comparador-superior) {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.comparador-volver {
+  min-height: 44px;
+  padding: 12px 20px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.comparador-volver:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+/* SECCIONES */
+
+.comparador-original,
+.comparador-resultados {
+  margin-bottom: 35px;
+}
+
+.comparador-original h2,
+.comparador-resultados h2 {
+  font-size: 20px;
+  color: #1e293b;
+  margin: 0 0 18px;
+  font-weight: 700;
+}
+
+/* TARJETAS DE OBRAS */
+
+.comparador-tarjeta {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.comparador-tarjeta.obra-original {
+  border-left: 4px solid #2563eb;
+}
+
+.comparador-etiqueta {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  margin-bottom: 14px;
+}
+
+.comparador-tarjeta h3 {
+  font-size: 19px;
+  color: #1e293b;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.comparador-folio {
+  display: inline-block;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 18px !important;
+}
+
+.comparador-tarjeta p {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.comparador-tarjeta strong {
+  color: #334155;
+}
+
+.comparador-descripcion {
+  margin-top: 16px !important;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.comparador-archivo {
+  display: inline-block;
+  margin-top: 12px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.comparador-archivo:hover {
+  text-decoration: underline;
+}
+
+/* RESULTADOS */
+
+.comparador-resultado {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.comparador-dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(230px, 0.8fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* MEDIDOR DE SIMILITUD */
+
+.comparador-medidor {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid;
+  text-align: center;
+  min-width: 0;
+}
+
+.comparador-medidor.verde {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.comparador-medidor.amarillo {
+  background: #fefce8;
+  border-color: #fde68a;
+  color: #a16207;
+}
+
+.comparador-medidor.rojo {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.medidor-etiqueta {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.medidor-porcentaje {
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.medidor-fondo {
+  width: 100%;
+  height: 12px;
+  background: rgba(100, 116, 139, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.medidor-progreso {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.verde .medidor-progreso {
+  background: #22c55e;
+}
+
+.amarillo .medidor-progreso {
+  background: #eab308;
+}
+
+.rojo .medidor-progreso {
+  background: #ef4444;
+}
+
+.medidor-estado {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+
+/* BOTÓN DE REPORTE */
+
+.comparador-reportar {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 11px 16px;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.comparador-reportar:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* MENSAJES */
+
+.comparador-mensaje {
+  padding: 25px;
+  text-align: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.comparador-error {
+  padding: 18px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.comparador-nota {
+  padding: 16px 18px;
+  background: #f1f5f9;
+  border-left: 4px solid #64748b;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 25px;
+}
+
+/* RESPONSIVE: TABLET */
+
+@media (max-width: 900px) {
+  .comparador-contenedor {
+    padding: 24px;
+  }
+
+  .comparador-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .comparador-medidor {
+    min-height: 200px;
+  }
+}
+
+/* RESPONSIVE: MÓVILES */
+
+@media (max-width: 600px) {
+  .comparador-contenedor {
+    padding: 16px;
+  }
+
+  .comparador-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .comparador-encabezado h1 {
+    font-size: 24px;
+  }
+
+  .comparador-volver {
+    width: 100%;
+  }
+
+  .comparador-original h2,
+  .comparador-resultados h2 {
+    font-size: 18px;
+  }
+
+  .comparador-tarjeta {
+    padding: 18px;
+  }
+
+  .comparador-resultado {
+    padding: 12px;
+  }
+
+  .medidor-porcentaje {
+    font-size: 36px;
+  }
+
+  .comparador-reportar {
+    font-size: 12px;
+  }
+}
