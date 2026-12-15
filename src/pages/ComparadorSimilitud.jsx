@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../components/Layout";
@@ -142,6 +141,37 @@ function ComparadorSimilitud() {
 
             <section className="comparador-resultados">
               <h2>Obras con mayor similitud</h2>
+
+              {/* NUEVA LEYENDA DE NIVELES DE SIMILITUD */}
+              <div className="comparador-leyenda">
+                <h3>Guía de niveles de similitud</h3>
+
+                <div className="comparador-leyenda-items">
+                  <div className="comparador-leyenda-item">
+                    <span className="leyenda-indicador verde"></span>
+                    <div>
+                      <strong>Similitud baja</strong>
+                      <p>Menos del 40%</p>
+                    </div>
+                  </div>
+
+                  <div className="comparador-leyenda-item">
+                    <span className="leyenda-indicador amarillo"></span>
+                    <div>
+                      <strong>Similitud moderada</strong>
+                      <p>Del 40% al 70%</p>
+                    </div>
+                  </div>
+
+                  <div className="comparador-leyenda-item">
+                    <span className="leyenda-indicador rojo"></span>
+                    <div>
+                      <strong>Similitud alta</strong>
+                      <p>Más del 70%</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {obrasSimilares.length === 0 ? (
                 <p>No hay otras obras registradas para comparar.</p>

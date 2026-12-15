@@ -358,3 +358,71 @@
     font-size: 12px;
   }
 }
+
+
+/* ==========================================
+   LEYENDA DE NIVELES DE SIMILITUD
+========================================== */
+
+.comparador-leyenda {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0 24px;
+}
+
+.comparador-leyenda h3 {
+  margin: 0 0 16px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.comparador-leyenda-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.comparador-leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leyenda-indicador {
+  width: 12px;
+  height: 42px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.leyenda-indicador.verde {
+  background: #16a34a;
+}
+
+.leyenda-indicador.amarillo {
+  background: #eab308;
+}
+
+.leyenda-indicador.rojo {
+  background: #dc2626;
+}
+
+.comparador-leyenda-item strong {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+}
+
+.comparador-leyenda-item p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .comparador-leyenda-items {
+    grid-template-columns: 1fr;
+  }
+}
