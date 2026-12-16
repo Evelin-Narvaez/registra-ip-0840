@@ -1,4 +1,3 @@
-
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Layout from "../components/Layout";
@@ -54,6 +53,7 @@ function ReportarPlagio() {
       setEnviando(true);
 
       // Crear el expediente en el backend.
+      const usuario = JSON.parse(localStorage.getItem("registraIpUsuario") || "{}");
       const respuesta = await fetch(`${API_URL}/casos`, {
         method: "POST",
         headers: {
@@ -62,7 +62,8 @@ function ReportarPlagio() {
         body: JSON.stringify({
           folioObraOriginal: folioOriginal,
           folioObraSospechosa: folioCoincidencia,
-          porcentajeSimilitud
+          porcentajeSimilitud,
+          correoUsuario: usuario.correo || ""
         })
       });
 
@@ -98,7 +99,7 @@ function ReportarPlagio() {
         JSON.stringify(reportesGuardados)
       );
 
-      setFolioCaso(datos.folio);
+      setFolioCaso(datos.caso?.folio || datos.folio);
       setEnviado(true);
     } catch (error) {
       setErrores([error.message]);

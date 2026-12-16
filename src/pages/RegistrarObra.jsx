@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
@@ -94,6 +93,8 @@ function RegistrarObra() {
       datos.append("categoria", categoria);
       datos.append("descripcion", descripcion.trim());
       datos.append("autor", usuario.nombre || "Autor no especificado");
+      datos.append("idPropietario", usuario.id || usuario.correo || "");
+      datos.append("correoPropietario", usuario.correo || "");
 
       const response = await fetch(`${API_URL}/obras`, {
         method: "POST",
