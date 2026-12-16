@@ -1,0 +1,1782 @@
+
+========== App.jsx ==========
+
+
+import "./App.css";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
+import Registro from "./pages/Registro";
+import Dashboard from "./pages/Dashboard";
+import RegistrarObra from "./pages/RegistrarObra";
+import RutaProtegida from "./components/RutaProtegida";
+import Galeria from "./pages/Galeria";
+import ComparadorSimilitud from "./pages/ComparadorSimilitud";
+import ReportarPlagio from "./pages/ReportarPlagio";
+import Casos from "./pages/Casos";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        <Route
+          path="/"
+          element={<Registro />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <RutaProtegida>
+              <Dashboard />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/registrar-obra"
+          element={
+            <RutaProtegida>
+              <RegistrarObra />
+            </RutaProtegida>
+          }
+        />
+
+          <Route
+            path="/galeria"
+            element={
+              <RutaProtegida>
+                <Galeria />
+              </RutaProtegida>
+            }
+          />
+
+            <Route
+              path="/comparador/:folio"
+              element={
+                <RutaProtegida>
+                  <ComparadorSimilitud />
+                </RutaProtegida>
+              }
+            />
+
+            <Route
+              path="/reportar-plagio"
+              element={
+                <RutaProtegida>
+                  <ReportarPlagio />
+                </RutaProtegida>
+              }
+            />
+
+            <Route
+  path="/casos"
+  element={
+    <RutaProtegida>
+      <Casos />
+    </RutaProtegida>
+  }
+/>
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+
+========== pages\Registro.jsx ==========
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../components/Layout";
+
+function Registro() {
+  const navigate = useNavigate();
+
+  const [nombre, setNombre] = useState("");
+  const [correo, setCorreo] = useState("");
+  const [tipo, setTipo] = useState("");
+  const [errores, setErrores] = useState([]);
+
+  function manejarRegistro(e) {
+    e.preventDefault();
+
+    const nuevosErrores = [];
+
+    if (!nombre.trim()) {
+      nuevosErrores.push("El nombre es obligatorio.");
+    }
+
+    if (!correo.trim()) {
+      nuevosErrores.push("El correo electrónico es obligatorio.");
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)
+    ) {
+      nuevosErrores.push("Ingresa un correo electrónico válido.");
+    }
+
+    if (!tipo) {
+      nuevosErrores.push("Selecciona tu tipo de creador.");
+    }
+
+    setErrores(nuevosErrores);
+
+    if (nuevosErrores.length > 0) {
+      return;
+    }
+
+    const usuario = {
+      nombre: nombre.trim(),
+      correo: correo.trim(),
+      tipo: tipo
+    };
+
+    localStorage.setItem(
+      "registraIpUsuario",
+      JSON.stringify(usuario)
+    );
+
+    navigate("/dashboard");
+  }
+
+  return (
+    <Layout>
+      <section className="registro-container">
+
+        <div className="registro-card">
+
+          <div className="registro-heading">
+            <h1>Crear cuenta</h1>
+            <p>
+              Regístrate como creador de contenido
+            </p>
+          </div>
+
+          <form onSubmit={manejarRegistro} noValidate>
+
+            <div className="form-group">
+              <label htmlFor="nombre">
+                Nombre completo
+              </label>
+
+              <input
+                id="nombre"
+                type="text"
+                placeholder="Ingresa tu nombre"
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="correo">
+                Correo electrónico
+              </label>
+
+              <input
+                id="correo"
+                type="email"
+                placeholder="ejemplo@correo.com"
+                value={correo}
+                onChange={(e) => setCorreo(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="tipo">
+                Tipo de creador
+              </label>
+
+              <select
+                id="tipo"
+                value={tipo}
+                onChange={(e) => setTipo(e.target.value)}
+              >
+                <option value="">
+                  Selecciona tu tipo de creador
+                </option>
+
+                <option value="Diseñador">Diseñador</option>
+                <option value="Fotógrafo">Fotógrafo</option>
+                <option value="Escritor">Escritor</option>
+                <option value="Cineasta">Cineasta</option>
+              </select>
+            </div>
+
+            <div aria-live="polite" className="errores">
+              {errores.map((error, index) => (
+                <p key={index}>{error}</p>
+              ))}
+            </div>
+
+            <button type="submit" className="btn-registro">
+              Registrarme
+            </button>
+
+          </form>
+
+          <p className="registro-nota">
+            REGISTRA-IP · Tu autoría importa
+          </p>
+
+        </div>
+
+      </section>
+    </Layout>
+  );
+}
+
+export default Registro;
+
+========== pages\Dashboard.jsx ==========
+
+
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../components/Layout";
+import { generarCertificado } from "../utils/generarCertificado";
+import "./Dashboard.css";
+
+const API_URL = "http://localhost:4000";
+
+function Dashboard() {
+  const navigate = useNavigate();
+
+  const [usuario, setUsuario] = useState(null);
+  const [obras, setObras] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+  const [busqueda, setBusqueda] = useState("");
+  const [categoria, setCategoria] = useState("Todas");
+  const [obraSeleccionada, setObraSeleccionada] = useState(null);
+  const [descargandoFolio, setDescargandoFolio] = useState(null);
+
+  // Recuperar usuario y cargar obras desde el backend.
+  useEffect(() => {
+    try {
+      const guardado = localStorage.getItem("registraIpUsuario");
+      setUsuario(guardado ? JSON.parse(guardado) : null);
+    } catch (err) {
+      console.error("Error al recuperar el usuario:", err);
+      setUsuario(null);
+    }
+
+    async function cargarObras() {
+      try {
+        setCargando(true);
+        setError("");
+
+        const respuesta = await fetch(`${API_URL}/obras`);
+
+        if (!respuesta.ok) {
+          throw new Error("No fue posible consultar las obras.");
+        }
+
+        const datos = await respuesta.json();
+
+        setObras(
+          Array.isArray(datos)
+            ? datos
+            : Array.isArray(datos.obras)
+              ? datos.obras
+              : []
+        );
+      } catch (err) {
+        console.error(err);
+        setError(err.message || "Ocurrió un error al cargar las obras.");
+      } finally {
+        setCargando(false);
+      }
+    }
+
+    cargarObras();
+  }, []);
+
+  // Ordenar las obras de la más reciente a la más antigua.
+  const obrasOrdenadas = useMemo(() => {
+    return [...obras].sort((a, b) => {
+      const fechaA = new Date(a.fechaRegistro || 0).getTime();
+      const fechaB = new Date(b.fechaRegistro || 0).getTime();
+      return fechaB - fechaA;
+    });
+  }, [obras]);
+
+  // Obtener las categorías existentes.
+  const categorias = useMemo(() => {
+    const unicas = [
+      ...new Set(obras.map((obra) => obra.categoria).filter(Boolean))
+    ];
+
+    return ["Todas", ...unicas.sort((a, b) => a.localeCompare(b, "es"))];
+  }, [obras]);
+
+  // Buscar por título, folio, autor o categoría.
+  const obrasFiltradas = useMemo(() => {
+    const termino = busqueda.trim().toLowerCase();
+
+    return obrasOrdenadas.filter((obra) => {
+      const campos = [
+        obra.titulo,
+        obra.folio,
+        obra.autor,
+        obra.categoria
+      ];
+
+      const coincideBusqueda = campos
+        .filter(Boolean)
+        .some((campo) => String(campo).toLowerCase().includes(termino));
+
+      const coincideCategoria =
+        categoria === "Todas" || obra.categoria === categoria;
+
+      return coincideBusqueda && coincideCategoria;
+    });
+  }, [obrasOrdenadas, busqueda, categoria]);
+
+  const totalCategorias = new Set(
+    obras.map((obra) => obra.categoria).filter(Boolean)
+  ).size;
+
+  // Formatear fechas.
+  function formatearFecha(fecha) {
+    if (!fecha) return "Fecha no disponible";
+
+    const valor = new Date(fecha);
+
+    if (Number.isNaN(valor.getTime())) {
+      return "Fecha no disponible";
+    }
+
+    return valor.toLocaleDateString("es-MX", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  // Generar certificado PDF.
+  async function descargarCertificado(obra) {
+    if (!obra?.folio) {
+      alert("No se encontró el folio de esta obra.");
+      return;
+    }
+
+    try {
+      setDescargandoFolio(obra.folio);
+      await generarCertificado(obra);
+    } catch (err) {
+      console.error("Error al generar el certificado:", err);
+      alert("No fue posible generar el certificado.");
+    } finally {
+      setDescargandoFolio(null);
+    }
+  }
+
+  function cerrarSesion() {
+    localStorage.removeItem("registraIpUsuario");
+    navigate("/");
+  }
+
+  function limpiarFiltros() {
+    setBusqueda("");
+    setCategoria("Todas");
+  }
+
+  // Cerrar modal con Escape.
+  useEffect(() => {
+    function manejarEscape(evento) {
+      if (evento.key === "Escape") {
+        setObraSeleccionada(null);
+      }
+    }
+
+    window.addEventListener("keydown", manejarEscape);
+
+    return () => {
+      window.removeEventListener("keydown", manejarEscape);
+    };
+  }, []);
+
+  const inicial = (usuario?.nombre || "C").charAt(0).toUpperCase();
+
+  return (
+    <Layout>
+      <section className="dashboard-container">
+
+        {/* BARRA LATERAL DEL PERFIL */}
+        <aside className="dashboard-profile">
+
+          <div className="profile-top">
+            <div className="profile-avatar">{inicial}</div>
+
+            <span className="profile-status">
+              <span className="status-dot"></span>
+              Cuenta activa
+            </span>
+          </div>
+
+          <div className="profile-introduction">
+            <span className="profile-welcome">Bienvenida a tu espacio</span>
+            <h1>{usuario?.nombre || "Creador"}</h1>
+            <p>
+              Administra tus registros y mantén tus creaciones protegidas.
+            </p>
+          </div>
+
+          <div className="profile-divider"></div>
+
+          <div className="profile-section-title">MI CUENTA</div>
+
+          <div className="profile-data">
+            <span className="profile-data-icon">♙</span>
+            <div>
+              <span>Nombre completo</span>
+              <strong>{usuario?.nombre || "No disponible"}</strong>
+            </div>
+          </div>
+
+          <div className="profile-data">
+            <span className="profile-data-icon">✉</span>
+            <div>
+              <span>Correo electrónico</span>
+              <strong>{usuario?.correo || "No disponible"}</strong>
+            </div>
+          </div>
+
+          <div className="profile-data">
+            <span className="profile-data-icon">✎</span>
+            <div>
+              <span>Tipo de creador</span>
+              <strong>{usuario?.tipo || "No disponible"}</strong>
+            </div>
+          </div>
+
+          <div className="profile-divider"></div>
+
+          <div className="profile-navigation">
+            <button
+              type="button"
+              className="dashboard-btn dashboard-btn-primary"
+              onClick={() => navigate("/registrar-obra")}
+            >
+              <span>＋</span>
+              Registrar nueva obra
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-btn dashboard-btn-secondary"
+              onClick={() => navigate("/galeria")}
+            >
+              <span>▦</span>
+              Ver galería completa
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-btn dashboard-btn-logout"
+              onClick={cerrarSesion}
+            >
+              <span>↪</span>
+              Cerrar sesión
+            </button>
+          </div>
+
+          <div className="profile-note">
+            <span>✦</span>
+            <p>
+              REGISTRA-IP
+              <small>Tu creatividad, tu autoría.</small>
+            </p>
+          </div>
+
+        </aside>
+
+        {/* CONTENIDO PRINCIPAL */}
+        <main className="dashboard-main">
+
+          {/* ENCABEZADO */}
+          <header className="dashboard-heading">
+            <div>
+              <span className="dashboard-eyebrow">
+                REGISTRA-IP / ESPACIO PERSONAL
+              </span>
+
+              <h2>Panel de control</h2>
+
+              <p>
+                Bienvenida. Aquí puedes administrar tus creaciones y
+                consultar tus certificados de registro.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="heading-register-btn"
+              onClick={() => navigate("/registrar-obra")}
+            >
+              <span>＋</span> Nueva obra
+            </button>
+          </header>
+
+          {/* TARJETAS DE ESTADÍSTICAS */}
+          <section className="dashboard-stats">
+
+            <article className="stat-card stat-blue">
+              <div className="stat-icon">▧</div>
+              <div className="stat-information">
+                <span>Obras registradas</span>
+                <strong>{cargando ? "—" : obras.length}</strong>
+                <small>Total de creaciones</small>
+              </div>
+            </article>
+
+            <article className="stat-card stat-green">
+              <div className="stat-icon">✓</div>
+              <div className="stat-information">
+                <span>Certificados disponibles</span>
+                <strong>{cargando ? "—" : obras.length}</strong>
+                <small>Una descarga por obra</small>
+              </div>
+            </article>
+
+            <article className="stat-card stat-orange">
+              <div className="stat-icon">◇</div>
+              <div className="stat-information">
+                <span>Categorías utilizadas</span>
+                <strong>{cargando ? "—" : totalCategorias}</strong>
+                <small>Tipos de creación</small>
+              </div>
+            </article>
+
+          </section>
+
+          {/* PORTAFOLIO */}
+          <section className="recent-works">
+
+            <div className="recent-header">
+              <div>
+                <span className="dashboard-eyebrow">
+                  TU COLECCIÓN PERSONAL
+                </span>
+
+                <h2>Mi portafolio</h2>
+
+                <p>
+                  Consulta, busca y administra todas tus obras registradas.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="view-all-btn"
+                onClick={() => navigate("/galeria")}
+              >
+                Explorar galería <span>→</span>
+              </button>
+            </div>
+
+            {/* BÚSQUEDA Y FILTROS */}
+            <div className="portfolio-filters">
+
+              <label className="portfolio-search">
+                <span>⌕</span>
+                <input
+                  type="search"
+                  placeholder="Buscar por título, folio, autor o categoría..."
+                  value={busqueda}
+                  onChange={(evento) => setBusqueda(evento.target.value)}
+                  aria-label="Buscar obras"
+                />
+              </label>
+
+              <label className="portfolio-category">
+                <span className="filter-label">Categoría</span>
+                <select
+                  value={categoria}
+                  onChange={(evento) => setCategoria(evento.target.value)}
+                  aria-label="Filtrar por categoría"
+                >
+                  {categorias.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat === "Todas" ? "Todas las categorías" : cat}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+            </div>
+
+            <div className="portfolio-results">
+              <span>
+                {cargando
+                  ? "Consultando colección..."
+                  : `${obrasFiltradas.length} ${
+                      obrasFiltradas.length === 1 ? "obra encontrada" : "obras encontradas"
+                    }`}
+              </span>
+
+              {(busqueda || categoria !== "Todas") && (
+                <button type="button" onClick={limpiarFiltros}>
+                  Limpiar filtros ×
+                </button>
+              )}
+            </div>
+
+            {/* CARGANDO */}
+            {cargando && (
+              <div className="dashboard-message" role="status">
+                <span className="loading-spinner"></span>
+                <strong>Cargando tu colección</strong>
+                <p>Estamos preparando tus obras registradas.</p>
+              </div>
+            )}
+
+            {/* ERROR */}
+            {!cargando && error && (
+              <div className="dashboard-error" role="alert">
+                <span>!</span>
+                <h3>No pudimos cargar tus obras</h3>
+                <p>{error}</p>
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                >
+                  Intentar nuevamente
+                </button>
+              </div>
+            )}
+
+            {/* SIN OBRAS */}
+            {!cargando && !error && obras.length === 0 && (
+              <div className="dashboard-empty">
+                <span className="empty-icon">▧</span>
+                <h3>Tu portafolio está vacío</h3>
+                <p>
+                  Registra tu primera creación para comenzar a construir
+                  tu colección personal.
+                </p>
+                <button
+                  type="button"
+                  className="dashboard-btn dashboard-btn-primary"
+                  onClick={() => navigate("/registrar-obra")}
+                >
+                  ＋ Registrar mi primera obra
+                </button>
+              </div>
+            )}
+
+            {/* SIN RESULTADOS */}
+            {!cargando && !error && obras.length > 0 && obrasFiltradas.length === 0 && (
+              <div className="dashboard-empty">
+                <span className="empty-icon">⌕</span>
+                <h3>No encontramos coincidencias</h3>
+                <p>
+                  Intenta cambiar las palabras de búsqueda o la categoría.
+                </p>
+                <button
+                  type="button"
+                  className="dashboard-btn dashboard-btn-secondary"
+                  onClick={limpiarFiltros}
+                >
+                  Limpiar búsqueda
+                </button>
+              </div>
+            )}
+
+            {/* TARJETAS DE OBRAS */}
+            {!cargando && !error && obrasFiltradas.length > 0 && (
+              <div className="recent-grid">
+
+                {obrasFiltradas.map((obra) => (
+                  <article
+                    className="recent-card"
+                    key={obra.folio || obra.id}
+                  >
+
+                    <div className="recent-image">
+                      {obra.archivo ? (
+                        <img
+                          src={`${API_URL}/uploads/${encodeURIComponent(obra.archivo)}`}
+                          alt={`Imagen de ${obra.titulo || "la obra"}`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="recent-image-placeholder">
+                          <span>▧</span>
+                          <small>Sin imagen disponible</small>
+                        </div>
+                      )}
+
+                      <span className="image-category">
+                        {obra.categoria || "Sin categoría"}
+                      </span>
+                    </div>
+
+                    <div className="recent-content">
+
+                      <span className="category-badge">
+                        {obra.categoria || "Sin categoría"}
+                      </span>
+
+                      <h3>{obra.titulo || "Obra sin título"}</h3>
+
+                      <p className="recent-author">
+                        {obra.autor || usuario?.nombre || "Autor no disponible"}
+                      </p>
+
+                      <p className="recent-folio">
+                        Folio <strong>{obra.folio || "No disponible"}</strong>
+                      </p>
+
+                      <p className="recent-date">
+                        <span>▢</span>
+                        {formatearFecha(obra.fechaRegistro)}
+                      </p>
+
+                      <div className="recent-actions">
+                        <button
+                          type="button"
+                          className="recent-detail-btn"
+                          onClick={() => setObraSeleccionada(obra)}
+                        >
+                          Ver detalles
+                        </button>
+
+                        <button
+                          type="button"
+                          className="recent-certificate-btn"
+                          disabled={descargandoFolio === obra.folio}
+                          onClick={() => descargarCertificado(obra)}
+                        >
+                          {descargandoFolio === obra.folio
+                            ? "Generando PDF..."
+                            : "↓ Descargar certificado"}
+                        </button>
+                      </div>
+
+                    </div>
+                  </article>
+                ))}
+
+              </div>
+            )}
+
+          </section>
+
+          {/* PIE DEL PANEL */}
+          <footer className="dashboard-footer">
+            <strong>REGISTRA-IP</strong>
+            <span>Sistema de registro y verificación de autoría.</span>
+          </footer>
+
+        </main>
+      </section>
+
+      {/* MODAL DE DETALLES */}
+      {obraSeleccionada && (
+        <div
+          className="detail-overlay"
+          onClick={() => setObraSeleccionada(null)}
+        >
+          <section
+            className="detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="detail-title"
+            onClick={(evento) => evento.stopPropagation()}
+          >
+
+            <button
+              type="button"
+              className="detail-close"
+              onClick={() => setObraSeleccionada(null)}
+              aria-label="Cerrar detalles"
+            >
+              ×
+            </button>
+
+            <div className="detail-modal-heading">
+              <span className="dashboard-eyebrow">
+                INFORMACIÓN DEL REGISTRO
+              </span>
+              <span className="detail-folio">
+                {obraSeleccionada.folio}
+              </span>
+            </div>
+
+            <h2 id="detail-title">
+              {obraSeleccionada.titulo || "Obra sin título"}
+            </h2>
+
+            {obraSeleccionada.archivo && (
+              <div className="detail-image-container">
+                <img
+                  className="detail-image"
+                  src={`${API_URL}/uploads/${encodeURIComponent(obraSeleccionada.archivo)}`}
+                  alt={`Vista previa de ${obraSeleccionada.titulo || "la obra"}`}
+                />
+              </div>
+            )}
+
+            <div className="detail-information">
+
+              <div>
+                <span>Autor</span>
+                <strong>
+                  {obraSeleccionada.autor || usuario?.nombre || "No disponible"}
+                </strong>
+              </div>
+
+              <div>
+                <span>Categoría</span>
+                <strong>
+                  {obraSeleccionada.categoria || "Sin categoría"}
+                </strong>
+              </div>
+
+              <div>
+                <span>Fecha de registro</span>
+                <strong>{formatearFecha(obraSeleccionada.fechaRegistro)}</strong>
+              </div>
+
+              <div>
+                <span>Folio de registro</span>
+                <strong>{obraSeleccionada.folio || "No disponible"}</strong>
+              </div>
+
+              <div className="detail-description">
+                <span>Descripción de la obra</span>
+                <p>
+                  {obraSeleccionada.descripcion || "Sin descripción disponible."}
+                </p>
+              </div>
+
+              {obraSeleccionada.archivoOriginal && (
+                <div className="detail-description">
+                  <span>Archivo original</span>
+                  <p>{obraSeleccionada.archivoOriginal}</p>
+                </div>
+              )}
+
+            </div>
+
+            <div className="detail-modal-actions">
+              <button
+                type="button"
+                className="recent-detail-btn"
+                onClick={() => setObraSeleccionada(null)}
+              >
+                Cerrar
+              </button>
+
+              <button
+                type="button"
+                className="recent-certificate-btn"
+                disabled={descargandoFolio === obraSeleccionada.folio}
+                onClick={() => descargarCertificado(obraSeleccionada)}
+              >
+                {descargandoFolio === obraSeleccionada.folio
+                  ? "Generando PDF..."
+                  : "↓ Descargar certificado PDF"}
+              </button>
+            </div>
+
+          </section>
+        </div>
+      )}
+
+    </Layout>
+  );
+}
+
+export default Dashboard;
+
+
+========== pages\Casos.jsx ==========
+
+
+import { useCallback, useEffect, useState } from "react";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
+import { useNavigate } from "react-router-dom";
+import Layout from "../components/Layout";
+import "./Casos.css";
+
+const API_URL = "http://localhost:4000";
+
+const ESTADOS = [
+  { id: "Reportado", titulo: "Reportados", color: "reportado" },
+  { id: "En revisi�n", titulo: "En revisi�n", color: "revision" },
+  { id: "Resuelto", titulo: "Resueltos", color: "resuelto" }
+];
+
+function tiempoEnEstado(fecha) {
+  if (!fecha) return "Tiempo no disponible";
+
+  const minutos = Math.max(0, Math.floor(
+    (Date.now() - new Date(fecha).getTime()) / 60000
+  ));
+
+  if (minutos < 60) return `${minutos} min en este estado`;
+
+  const horas = Math.floor(minutos / 60);
+  if (horas < 24) return `${horas} h en este estado`;
+
+  const dias = Math.floor(horas / 24);
+  return `${dias} días en este estado`;
+}
+
+function Casos() {
+  const navigate = useNavigate();
+  const [casos, setCasos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
+  const cargarCasos = useCallback(async () => {
+    try {
+      setCargando(true);
+      setError("");
+
+      const respuesta = await fetch(`${API_URL}/casos`);
+      if (!respuesta.ok) throw new Error("No se pudieron cargar los casos.");
+
+      const datos = await respuesta.json();
+      setCasos(Array.isArray(datos) ? datos : []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setCargando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    cargarCasos();
+  }, [cargarCasos]);
+
+  async function cambiarEstado(resultado) {
+    if (!resultado.destination) return;
+
+    const caso = casos.find(item => item.folio === resultado.draggableId);
+    if (!caso) return;
+
+    const nuevoEstado = resultado.destination.droppableId;
+    if (caso.estado === nuevoEstado) return;
+
+    try {
+      const respuesta = await fetch(
+        `${API_URL}/casos/${caso.folio}/estado`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({ estado: nuevoEstado })
+        }
+      );
+
+      const datos = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(datos.mensaje || "No se pudo cambiar el estado.");
+      }
+
+      setCasos(actuales =>
+        actuales.map(item =>
+          item.folio === caso.folio ? datos.caso : item
+        )
+      );
+    } catch (err) {
+      alert(err.message);
+      cargarCasos();
+    }
+  }
+
+  return (
+    <Layout>
+      <section className="casos-page">
+        <header className="casos-header">
+          <div>
+            <span className="casos-eyebrow">REGISTRA-IP / SEGUIMIENTO</span>
+            <h1>Expedientes de plagio</h1>
+            <p>Administra y da seguimiento a los reportes de posibles plagios.</p>
+          </div>
+
+          <button
+            className="casos-back"
+            onClick={() => navigate("/dashboard")}
+          >
+            Volver al panel
+          </button>
+        </header>
+
+        <div className="casos-summary">
+          <strong>{casos.length}</strong>
+          <span>Expedientes registrados</span>
+        </div>
+
+        {cargando && <p className="casos-message">Cargando expedientes...</p>}
+
+        {error && (
+          <div className="casos-error">
+            {error}
+            <button onClick={cargarCasos}>Reintentar</button>
+          </div>
+        )}
+
+        {!cargando && !error && (
+          <DragDropContext onDragEnd={cambiarEstado}>
+            <div className="casos-board">
+              {ESTADOS.map((estado) => {
+                const lista = casos.filter(caso => caso.estado === estado.id);
+
+                return (
+                  <section className="casos-column" key={estado.id}>
+                    <header className={`casos-column-header ${estado.color}`}>
+                      <h2>{estado.titulo}</h2>
+                      <span>{lista.length}</span>
+                    </header>
+
+                    <Droppable droppableId={estado.id}>
+                      {(provided, snapshot) => (
+                        <div
+                          className={`casos-dropzone ${snapshot.isDraggingOver ? "drag-over" : ""}`}
+                          ref={provided.innerRef}
+                          {...provided.droppableProps}
+                        >
+                          {lista.map((caso, index) => (
+                            <Draggable
+                              key={caso.folio}
+                              draggableId={caso.folio}
+                              index={index}
+                            >
+                              {(dragProvided, dragSnapshot) => (
+                                <article
+                                  className={`caso-card ${dragSnapshot.isDragging ? "caso-dragging" : ""}`}
+                                  ref={dragProvided.innerRef}
+                                  {...dragProvided.draggableProps}
+                                  {...dragProvided.dragHandleProps}
+                                >
+                                  <span className="caso-folio">{caso.folio}</span>
+                                  <strong className="caso-similitud">
+                                    {caso.porcentajeSimilitud}% similitud
+                                  </strong>
+
+                                  <div className="caso-details">
+                                    <p>Obra original</p>
+                                    <strong>{caso.folioObraOriginal}</strong>
+                                    <p>Obra sospechosa</p>
+                                    <strong>{caso.folioObraSospechosa}</strong>
+                                  </div>
+
+                                  <div className="caso-time">
+                                    {tiempoEnEstado(caso.fechaCambioEstado)}
+                                  </div>
+                                </article>
+                              )}
+                            </Draggable>
+                          ))}
+
+                          {provided.placeholder}
+
+                          {lista.length === 0 && (
+                            <p className="casos-empty">Arrastra aquí un expediente.</p>
+                          )}
+                        </div>
+                      )}
+                    </Droppable>
+                  </section>
+                );
+              })}
+            </div>
+          </DragDropContext>
+        )}
+
+        <footer className="casos-footer">
+          REGISTRA-IP · Gestión y seguimiento de casos
+        </footer>
+      </section>
+    </Layout>
+  );
+}
+
+export default Casos;
+
+
+
+========== pages\RegistrarObra.jsx ==========
+
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../components/Layout";
+import "./RegistrarObra.css";
+
+const API_URL = "http://localhost:4000";
+
+const pasos = [
+  "Archivo",
+  "Información",
+  "Vista previa",
+  "Confirmación"
+];
+
+function RegistrarObra() {
+  const navigate = useNavigate();
+
+  const usuario = JSON.parse(
+    localStorage.getItem("registraIpUsuario") || "{}"
+  );
+
+  const [paso, setPaso] = useState(1);
+  const [archivo, setArchivo] = useState(null);
+  const [titulo, setTitulo] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [descripcion, setDescripcion] = useState("");
+  const [folio, setFolio] = useState("");
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState("");
+
+  const pasoArchivoValido = archivo !== null;
+
+  const pasoInformacionValido =
+    titulo.trim().length >= 5 && categoria !== "";
+
+  function siguientePaso() {
+    setError("");
+
+    if (paso === 1 && !pasoArchivoValido) {
+      setError("Debes seleccionar un archivo para continuar.");
+      return;
+    }
+
+    if (paso === 2 && !pasoInformacionValido) {
+      setError(
+        "Escribe un título de al menos 5 caracteres y selecciona una categoría."
+      );
+      return;
+    }
+
+    setPaso((actual) => Math.min(actual + 1, 4));
+  }
+
+  function pasoAnterior() {
+    setError("");
+    setPaso((actual) => Math.max(actual - 1, 1));
+  }
+
+  async function confirmarRegistro() {
+    if (guardando) return;
+
+    setGuardando(true);
+    setError("");
+
+    try {
+      const obrasResponse = await fetch(`${API_URL}/obras`);
+
+      if (!obrasResponse.ok) {
+        throw new Error("No se pudieron consultar los folios existentes.");
+      }
+
+      const obras = await obrasResponse.json();
+
+      const prefijo = "OBRA-0840-";
+
+      const numeros = obras
+        .map((obra) => {
+          if (!obra.folio?.startsWith(prefijo)) return 0;
+
+          return Number(obra.folio.slice(prefijo.length)) || 0;
+        });
+
+      const siguienteNumero = Math.max(0, ...numeros) + 1;
+
+      const nuevoFolio =
+        prefijo + String(siguienteNumero).padStart(3, "0");
+
+      const datos = new FormData();
+
+      datos.append("archivo", archivo);
+      datos.append("folio", nuevoFolio);
+      datos.append("titulo", titulo.trim());
+      datos.append("categoria", categoria);
+      datos.append("descripcion", descripcion.trim());
+      datos.append("autor", usuario.nombre || "Autor no especificado");
+
+      const response = await fetch(`${API_URL}/obras`, {
+        method: "POST",
+        body: datos
+      });
+
+      const resultado = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          resultado.mensaje || "No se pudo registrar la obra."
+        );
+      }
+
+      setFolio(resultado.obra.folio);
+      setPaso(4);
+    } catch (err) {
+      setError(
+        err.message ||
+        "No fue posible conectar con el servidor."
+      );
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  return (
+    <Layout>
+      <section className="wizard-container">
+        <div className="wizard-card">
+
+          <div className="wizard-header">
+            <h1>Registro de obra</h1>
+            <p>
+              Completa los siguientes pasos para registrar tu obra
+              en REGISTRA-IP.
+            </p>
+          </div>
+
+          <div className="wizard-progress">
+            <div className="wizard-progress-track">
+              <div
+                className="wizard-progress-fill"
+                style={{ width: `${(paso / 4) * 100}%` }}
+              />
+            </div>
+
+            <div className="wizard-steps">
+              {pasos.map((nombre, index) => {
+                const numero = index + 1;
+
+                return (
+                  <div
+                    key={nombre}
+                    className={`wizard-step ${
+                      paso >= numero ? "active" : ""
+                    }`}
+                  >
+                    <span>{numero}</span>
+                    <small>{nombre}</small>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {error && (
+            <div className="wizard-error" role="alert">
+              {error}
+            </div>
+          )}
+
+          {paso === 1 && (
+            <div className="wizard-content">
+              <h2>1. Carga tu archivo</h2>
+              <p>
+                Selecciona el archivo digital que deseas registrar.
+                Tamaño máximo: 20 MB.
+              </p>
+
+              <label className="file-upload">
+                <span>Seleccionar archivo</span>
+                <input
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                  onChange={(e) => {
+                    setArchivo(e.target.files[0] || null);
+                    setError("");
+                  }}
+                />
+              </label>
+
+              {archivo && (
+                <div className="selected-file">
+                  <strong>Archivo seleccionado:</strong>
+                  <span>{archivo.name}</span>
+                  <small>
+                    {(archivo.size / (1024 * 1024)).toFixed(2)} MB
+                  </small>
+                </div>
+              )}
+            </div>
+          )}
+
+          {paso === 2 && (
+            <div className="wizard-content">
+              <h2>2. Información de la obra</h2>
+
+              <label>
+                Título de la obra *
+                <input
+                  type="text"
+                  value={titulo}
+                  onChange={(e) => setTitulo(e.target.value)}
+                  placeholder="Escribe el título de tu obra"
+                  maxLength={120}
+                />
+              </label>
+
+              <label>
+                Categoría *
+                <select
+                  value={categoria}
+                  onChange={(e) => setCategoria(e.target.value)}
+                >
+                  <option value="">Selecciona una categoría</option>
+                  <option value="Literatura">Literatura</option>
+                  <option value="Música">Música</option>
+                  <option value="Artes visuales">Artes visuales</option>
+                  <option value="Fotografía">Fotografía</option>
+                  <option value="Software">Software</option>
+                  <option value="Audiovisual">Audiovisual</option>
+                  <option value="Otra">Otra</option>
+                </select>
+              </label>
+
+              <label>
+                Descripción de la obra
+                <textarea
+                  value={descripcion}
+                  onChange={(e) => setDescripcion(e.target.value)}
+                  placeholder="Describe brevemente tu obra"
+                  rows="4"
+                  maxLength={1000}
+                />
+              </label>
+
+              <small className="field-help">
+                Los campos marcados con * son obligatorios.
+              </small>
+            </div>
+          )}
+
+          {paso === 3 && (
+            <div className="wizard-content">
+              <h2>3. Vista previa</h2>
+              <p>Revisa que la información sea correcta.</p>
+
+              <div className="preview-data">
+                <div>
+                  <span>Archivo</span>
+                  <strong>{archivo?.name}</strong>
+                </div>
+
+                <div>
+                  <span>Título</span>
+                  <strong>{titulo}</strong>
+                </div>
+
+                <div>
+                  <span>Categoría</span>
+                  <strong>{categoria}</strong>
+                </div>
+
+                <div>
+                  <span>Descripción</span>
+                  <strong>
+                    {descripcion || "Sin descripción"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Autor</span>
+                  <strong>{usuario.nombre || "No especificado"}</strong>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {paso === 4 && (
+            <div className="wizard-content confirmation">
+              <div className="confirmation-icon">✓</div>
+              <h2>¡Obra registrada correctamente!</h2>
+              <p>
+                Tu obra se ha guardado en REGISTRA-IP.
+              </p>
+
+              <div className="folio-box">
+                <span>Folio de registro</span>
+                <strong>{folio}</strong>
+              </div>
+
+              <p className="confirmation-note">
+                Conserva este folio como comprobante de tu registro.
+              </p>
+            </div>
+          )}
+
+          {paso < 4 && (
+            <div className="wizard-actions">
+              {paso > 1 && (
+                <button
+                  type="button"
+                  className="wizard-btn wizard-back"
+                  onClick={pasoAnterior}
+                  disabled={guardando}
+                >
+                  Anterior
+                </button>
+              )}
+
+              {paso < 3 ? (
+                <button
+                  type="button"
+                  className="wizard-btn wizard-next"
+                  onClick={siguientePaso}
+                  disabled={
+                    (paso === 1 && !pasoArchivoValido) ||
+                    (paso === 2 && !pasoInformacionValido)
+                  }
+                >
+                  Siguiente
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="wizard-btn wizard-next"
+                  onClick={confirmarRegistro}
+                  disabled={guardando}
+                >
+                  {guardando ? "Registrando..." : "Confirmar registro"}
+                </button>
+              )}
+            </div>
+          )}
+
+          {paso === 4 && (
+            <div className="wizard-actions">
+              <button
+                type="button"
+                className="wizard-btn wizard-next"
+                onClick={() => navigate("/dashboard")}
+              >
+                Volver al panel
+              </button>
+            </div>
+          )}
+
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+export default RegistrarObra;
+
+
+========== pages\ReportarPlagio.jsx ==========
+
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import Layout from "../components/Layout";
+import "./ReportarPlagio.css";
+
+const API_URL = "http://localhost:4000";
+
+function ReportarPlagio() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const {
+    folioOriginal,
+    folioCoincidencia,
+    porcentajeSimilitud
+  } = location.state || {};
+
+  const [motivo, setMotivo] = useState("");
+  const [descripcion, setDescripcion] = useState("");
+  const [errores, setErrores] = useState([]);
+  const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [folioCaso, setFolioCaso] = useState("");
+
+  async function manejarEnvio(evento) {
+    evento.preventDefault();
+
+    const nuevosErrores = [];
+
+    if (!motivo) {
+      nuevosErrores.push("Selecciona el motivo del reporte.");
+    }
+
+    if (descripcion.trim().length < 20) {
+      nuevosErrores.push(
+        "La descripción debe contener al menos 20 caracteres."
+      );
+    }
+
+    if (
+      typeof porcentajeSimilitud !== "number" ||
+      porcentajeSimilitud < 0 ||
+      porcentajeSimilitud > 100
+    ) {
+      nuevosErrores.push("El porcentaje de similitud no es válido.");
+    }
+
+    setErrores(nuevosErrores);
+
+    if (nuevosErrores.length > 0) return;
+
+    try {
+      setEnviando(true);
+
+      // Crear el expediente en el backend.
+      const respuesta = await fetch(`${API_URL}/casos`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          folioObraOriginal: folioOriginal,
+          folioObraSospechosa: folioCoincidencia,
+          porcentajeSimilitud
+        })
+      });
+
+      const datos = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(
+          datos.mensaje || "No fue posible crear el expediente."
+        );
+      }
+
+      // Conservar también el reporte de la Práctica 6.
+      const reporte = {
+        id: `REP-${Date.now()}`,
+        folioOriginal,
+        folioCoincidencia,
+        porcentajeSimilitud,
+        motivo,
+        descripcion: descripcion.trim(),
+        fecha: new Date().toISOString(),
+        estado: "Pendiente de revisión",
+        folioCaso: datos.folio
+      };
+
+      const reportesGuardados = JSON.parse(
+        localStorage.getItem("registraIpReportes") || "[]"
+      );
+
+      reportesGuardados.push(reporte);
+
+      localStorage.setItem(
+        "registraIpReportes",
+        JSON.stringify(reportesGuardados)
+      );
+
+      setFolioCaso(datos.folio);
+      setEnviado(true);
+    } catch (error) {
+      setErrores([error.message]);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  if (!folioOriginal || !folioCoincidencia) {
+    return (
+      <Layout>
+        <main className="reporte-contenedor">
+          <section className="reporte-card">
+            <h1>No se encontró la información del reporte</h1>
+            <p>
+              Regresa al comparador y selecciona una obra para reportar.
+            </p>
+
+            <button
+              type="button"
+              className="reporte-btn-principal"
+              onClick={() => navigate("/galeria")}
+            >
+              Volver a la galería
+            </button>
+          </section>
+        </main>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <main className="reporte-contenedor">
+        <section className="reporte-card">
+
+          {!enviado ? (
+            <>
+              <header className="reporte-encabezado">
+                <span className="reporte-etiqueta">
+                  REGISTRA-IP / VERIFICACIÓN
+                </span>
+
+                <h1>Reporte de posible plagio</h1>
+
+                <p>
+                  Completa la información para solicitar una revisión
+                  de las obras seleccionadas.
+                </p>
+              </header>
+
+              <div className="reporte-obras">
+                <div>
+                  <span>Obra original</span>
+                  <strong>{folioOriginal}</strong>
+                </div>
+
+                <div>
+                  <span>Obra comparada</span>
+                  <strong>{folioCoincidencia}</strong>
+                </div>
+
+                <div>
+                  <span>Porcentaje de similitud</span>
+                  <strong>{porcentajeSimilitud}%</strong>
+                </div>
+              </div>
+
+              <form onSubmit={manejarEnvio} noValidate>
+
+                <div className="reporte-campo">
+                  <label htmlFor="motivo">
+                    Motivo del reporte *
+                  </label>
+
+                  <select
+                    id="motivo"
+                    value={motivo}
+                    onChange={(evento) => setMotivo(evento.target.value)}
+                  >
+                    <option value="">Selecciona un motivo</option>
+                    <option value="Similitud en el título">
+                      Similitud en el título
+                    </option>
+                    <option value="Similitud en la descripción">
+                      Similitud en la descripción
+                    </option>
+                    <option value="Posible copia de contenido">
+                      Posible copia de contenido
+                    </option>
+                    <option value="Otro">
+                      Otro
+                    </option>
+                  </select>
+                </div>
+
+                <div className="reporte-campo">
+                  <label htmlFor="descripcion">
+                    Descripción del reporte *
+                  </label>
+
+                  <textarea
+                    id="descripcion"
+                    rows="5"
+                    placeholder="Explica por qué consideras que existe una posible similitud indebida entre las obras..."
+                    value={descripcion}
+                    onChange={(evento) =>
+                      setDescripcion(evento.target.value)
+                    }
+                  />
+
+                  <small>
+                    Mínimo 20 caracteres.
+                  </small>
+                </div>
+
+                {errores.length > 0 && (
+                  <div className="reporte-errores" role="alert">
+                    {errores.map((error, index) => (
+                      <p key={index}>{error}</p>
+                    ))}
+                  </div>
+                )}
+
+                <div className="reporte-acciones">
+                  <button
+                    type="button"
+                    className="reporte-btn-secundario"
+                    onClick={() =>
+                      navigate(`/comparador/${folioOriginal}`)
+                    }
+                    disabled={enviando}
+                  >
+                    Cancelar
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="reporte-btn-principal"
+                    disabled={enviando}
+                  >
+                    {enviando ? "Registrando..." : "Enviar reporte"}
+                  </button>
+                </div>
+
+              </form>
+            </>
+          ) : (
+            <div className="reporte-exito">
+              <div className="reporte-exito-icono">✓</div>
+
+              <h1>Reporte registrado</h1>
+
+              <p>
+                El expediente se creó correctamente y quedó en estado
+                Reportado.
+              </p>
+
+              <p>
+                <strong>Folio del caso: {folioCaso}</strong>
+              </p>
+
+              <button
+                type="button"
+                className="reporte-btn-principal"
+                onClick={() => navigate("/casos")}
+              >
+                Ver expedientes de casos
+              </button>
+            </div>
+          )}
+
+        </section>
+      </main>
+    </Layout>
+  );
+}
+
+export default ReportarPlagio;
+
+
+========== components\RutaProtegida.jsx ==========
+
+import { Navigate } from "react-router-dom";
+
+function RutaProtegida({ children }) {
+  const usuario = localStorage.getItem("registraIpUsuario");
+
+  if (!usuario) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+export default RutaProtegida;
+
