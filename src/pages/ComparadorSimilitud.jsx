@@ -48,14 +48,15 @@ function ComparadorSimilitud() {
     return "rojo";
   };
 
-  const reportarPlagio = (obra) => {
-    navigate("/reportar-plagio", {
-      state: {
-        folioOriginal: obraOriginal.folio,
-        folioCoincidencia: obra.folio
-      }
-    });
-  };
+const reportarPlagio = (obra) => {
+  navigate("/reportar-plagio", {
+    state: {
+      folioOriginal: obraOriginal.folio,
+      folioCoincidencia: obra.folio,
+      porcentajeSimilitud: obra.similitud
+    }
+  });
+};
 
   const formatearFecha = (fecha) => {
     if (!fecha) return "No disponible";

@@ -1,20 +1,29 @@
+
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Layout from "../components/Layout";
 import "./ReportarPlagio.css";
 
+const API_URL = "http://localhost:4000";
+
 function ReportarPlagio() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { folioOriginal, folioCoincidencia } = location.state || {};
+  const {
+    folioOriginal,
+    folioCoincidencia,
+    porcentajeSimilitud
+  } = location.state || {};
 
   const [motivo, setMotivo] = useState("");
   const [descripcion, setDescripcion] = useState("");
   const [errores, setErrores] = useState([]);
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [folioCaso, setFolioCaso] = useState("");
 
-  function manejarEnvio(evento) {
+  async function manejarEnvio(evento) {
     evento.preventDefault();
 
     const nuevosErrores = [];
@@ -29,32 +38,73 @@ function ReportarPlagio() {
       );
     }
 
+    if (
+      typeof porcentajeSimilitud !== "number" ||
+      porcentajeSimilitud < 0 ||
+      porcentajeSimilitud > 100
+    ) {
+      nuevosErrores.push("El porcentaje de similitud no es válido.");
+    }
+
     setErrores(nuevosErrores);
 
     if (nuevosErrores.length > 0) return;
 
-    const reporte = {
-      id: `REP-${Date.now()}`,
-      folioOriginal,
-      folioCoincidencia,
-      motivo,
-      descripcion: descripcion.trim(),
-      fecha: new Date().toISOString(),
-      estado: "Pendiente de revisión"
-    };
+    try {
+      setEnviando(true);
 
-    const reportesGuardados = JSON.parse(
-      localStorage.getItem("registraIpReportes") || "[]"
-    );
+      // Crear el expediente en el backend.
+      const respuesta = await fetch(`${API_URL}/casos`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          folioObraOriginal: folioOriginal,
+          folioObraSospechosa: folioCoincidencia,
+          porcentajeSimilitud
+        })
+      });
 
-    reportesGuardados.push(reporte);
+      const datos = await respuesta.json();
 
-    localStorage.setItem(
-      "registraIpReportes",
-      JSON.stringify(reportesGuardados)
-    );
+      if (!respuesta.ok) {
+        throw new Error(
+          datos.mensaje || "No fue posible crear el expediente."
+        );
+      }
 
-    setEnviado(true);
+      // Conservar también el reporte de la Práctica 6.
+      const reporte = {
+        id: `REP-${Date.now()}`,
+        folioOriginal,
+        folioCoincidencia,
+        porcentajeSimilitud,
+        motivo,
+        descripcion: descripcion.trim(),
+        fecha: new Date().toISOString(),
+        estado: "Pendiente de revisión",
+        folioCaso: datos.folio
+      };
+
+      const reportesGuardados = JSON.parse(
+        localStorage.getItem("registraIpReportes") || "[]"
+      );
+
+      reportesGuardados.push(reporte);
+
+      localStorage.setItem(
+        "registraIpReportes",
+        JSON.stringify(reportesGuardados)
+      );
+
+      setFolioCaso(datos.folio);
+      setEnviado(true);
+    } catch (error) {
+      setErrores([error.message]);
+    } finally {
+      setEnviando(false);
+    }
   }
 
   if (!folioOriginal || !folioCoincidencia) {
@@ -109,6 +159,11 @@ function ReportarPlagio() {
                 <div>
                   <span>Obra comparada</span>
                   <strong>{folioCoincidencia}</strong>
+                </div>
+
+                <div>
+                  <span>Porcentaje de similitud</span>
+                  <strong>{porcentajeSimilitud}%</strong>
                 </div>
               </div>
 
@@ -175,6 +230,7 @@ function ReportarPlagio() {
                     onClick={() =>
                       navigate(`/comparador/${folioOriginal}`)
                     }
+                    disabled={enviando}
                   >
                     Cancelar
                   </button>
@@ -182,8 +238,9 @@ function ReportarPlagio() {
                   <button
                     type="submit"
                     className="reporte-btn-principal"
+                    disabled={enviando}
                   >
-                    Enviar reporte
+                    {enviando ? "Registrando..." : "Enviar reporte"}
                   </button>
                 </div>
 
@@ -196,16 +253,20 @@ function ReportarPlagio() {
               <h1>Reporte registrado</h1>
 
               <p>
-                Tu reporte se guardó correctamente y quedó pendiente
-                de revisión.
+                El expediente se creó correctamente y quedó en estado
+                Reportado.
+              </p>
+
+              <p>
+                <strong>Folio del caso: {folioCaso}</strong>
               </p>
 
               <button
                 type="button"
                 className="reporte-btn-principal"
-                onClick={() => navigate("/galeria")}
+                onClick={() => navigate("/casos")}
               >
-                Volver a la galería
+                Ver expedientes de casos
               </button>
             </div>
           )}
