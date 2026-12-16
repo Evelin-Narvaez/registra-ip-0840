@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
@@ -60,23 +59,31 @@ function Dashboard() {
     cargarObras();
   }, []);
 
+  const rolActual = usuario?.rol || "Creador";
+  const obrasVisibles = useMemo(() => {
+    if (!usuario || rolActual !== "Creador") return obras;
+    return obras.filter((obra) =>
+      (obra.correoPropietario || "").toLowerCase() === (usuario.correo || "").toLowerCase()
+    );
+  }, [obras, usuario, rolActual]);
+
   // Ordenar las obras de la más reciente a la más antigua.
   const obrasOrdenadas = useMemo(() => {
-    return [...obras].sort((a, b) => {
+    return [...obrasVisibles].sort((a, b) => {
       const fechaA = new Date(a.fechaRegistro || 0).getTime();
       const fechaB = new Date(b.fechaRegistro || 0).getTime();
       return fechaB - fechaA;
     });
-  }, [obras]);
+  }, [obrasVisibles]);
 
   // Obtener las categorías existentes.
   const categorias = useMemo(() => {
     const unicas = [
-      ...new Set(obras.map((obra) => obra.categoria).filter(Boolean))
+      ...new Set(obrasVisibles.map((obra) => obra.categoria).filter(Boolean))
     ];
 
     return ["Todas", ...unicas.sort((a, b) => a.localeCompare(b, "es"))];
-  }, [obras]);
+  }, [obrasVisibles]);
 
   // Buscar por título, folio, autor o categoría.
   const obrasFiltradas = useMemo(() => {
@@ -102,7 +109,7 @@ function Dashboard() {
   }, [obrasOrdenadas, busqueda, categoria]);
 
   const totalCategorias = new Set(
-    obras.map((obra) => obra.categoria).filter(Boolean)
+    obrasVisibles.map((obra) => obra.categoria).filter(Boolean)
   ).size;
 
   // Formatear fechas.
@@ -221,6 +228,11 @@ function Dashboard() {
 
           <div className="profile-divider"></div>
 
+          <div className="profile-data">
+            <span className="profile-data-icon">♧</span>
+            <div><span>Rol asignado</span><strong>{rolActual}</strong></div>
+          </div>
+
           <div className="profile-navigation">
             <button
               type="button"
@@ -239,6 +251,37 @@ function Dashboard() {
               <span>▦</span>
               Ver galería completa
             </button>
+
+            <button
+              type="button"
+              className="dashboard-btn dashboard-btn-secondary"
+              onClick={() => navigate("/notificaciones")}
+            >
+              <span>♢</span>
+              Centro de notificaciones
+            </button>
+
+            {(rolActual === "Moderador" || rolActual === "Administrador") && (
+              <button
+                type="button"
+                className="dashboard-btn dashboard-btn-secondary"
+                onClick={() => navigate("/casos")}
+              >
+                <span>▦</span>
+                Gestión de casos
+              </button>
+            )}
+
+            {rolActual === "Administrador" && (
+              <button
+                type="button"
+                className="dashboard-btn dashboard-btn-secondary"
+                onClick={() => navigate("/usuarios")}
+              >
+                <span>♙</span>
+                Gestión de usuarios
+              </button>
+            )}
 
             <button
               type="button"
@@ -294,7 +337,7 @@ function Dashboard() {
               <div className="stat-icon">▧</div>
               <div className="stat-information">
                 <span>Obras registradas</span>
-                <strong>{cargando ? "—" : obras.length}</strong>
+                <strong>{cargando ? "—" : obrasVisibles.length}</strong>
                 <small>Total de creaciones</small>
               </div>
             </article>
@@ -303,7 +346,7 @@ function Dashboard() {
               <div className="stat-icon">✓</div>
               <div className="stat-information">
                 <span>Certificados disponibles</span>
-                <strong>{cargando ? "—" : obras.length}</strong>
+                <strong>{cargando ? "—" : obrasVisibles.length}</strong>
                 <small>Una descarga por obra</small>
               </div>
             </article>
@@ -331,7 +374,9 @@ function Dashboard() {
                 <h2>Mi portafolio</h2>
 
                 <p>
-                  Consulta, busca y administra todas tus obras registradas.
+                  {rolActual === "Creador"
+                    ? "Consulta tus obras registradas y sus certificados."
+                    : "Consulta y administra las obras registradas en la plataforma."}
                 </p>
               </div>
 
@@ -416,7 +461,7 @@ function Dashboard() {
             )}
 
             {/* SIN OBRAS */}
-            {!cargando && !error && obras.length === 0 && (
+            {!cargando && !error && obrasVisibles.length === 0 && (
               <div className="dashboard-empty">
                 <span className="empty-icon">▧</span>
                 <h3>Tu portafolio está vacío</h3>
@@ -435,7 +480,7 @@ function Dashboard() {
             )}
 
             {/* SIN RESULTADOS */}
-            {!cargando && !error && obras.length > 0 && obrasFiltradas.length === 0 && (
+            {!cargando && !error && obrasVisibles.length > 0 && obrasFiltradas.length === 0 && (
               <div className="dashboard-empty">
                 <span className="empty-icon">⌕</span>
                 <h3>No encontramos coincidencias</h3>

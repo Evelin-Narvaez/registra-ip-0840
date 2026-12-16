@@ -1,0 +1,350 @@
+
+.notificaciones-contenedor {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 38px 30px 55px;
+  color: #1e293b;
+}
+
+.notificaciones-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.notificaciones-superior {
+  display: block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.notificaciones-encabezado h1 {
+  font-size: 29px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.notificaciones-encabezado p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.notificaciones-volver {
+  padding: 11px 17px;
+  border: 1px solid #dbe3ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.notificaciones-volver:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.notificaciones-resumen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 23px 25px;
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.notificaciones-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.notificaciones-resumen-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notificaciones-resumen-texto span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.notificaciones-resumen-texto strong {
+  font-size: 25px;
+  color: #1e293b;
+}
+
+.notificaciones-actualizacion {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.notificaciones-punto {
+  width: 8px;
+  height: 8px;
+  background: #16a34a;
+  border-radius: 50%;
+}
+
+.notificaciones-listado {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.notificaciones-listado-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 19px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.notificaciones-listado-encabezado h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  color: #1e293b;
+}
+
+.notificaciones-listado-encabezado p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.notificaciones-lista {
+  display: grid;
+  gap: 14px;
+}
+
+.notificacion-tarjeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.notificacion-tarjeta:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.notificacion-pendiente {
+  background: #f0f6ff;
+  border-left: 4px solid #2563eb;
+}
+
+.notificacion-leida {
+  background: #fff;
+  border-left: 4px solid #cbd5e1;
+}
+
+.notificacion-icono {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.notificacion-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.notificacion-titulo-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notificacion-titulo-fila h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.notificacion-etiqueta {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.notificacion-contenido p {
+  margin: 9px 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.notificacion-fecha {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.notificacion-marcar {
+  padding: 9px 13px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.notificacion-marcar:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.notificacion-estado-leida {
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.notificaciones-vacio {
+  padding: 55px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.notificaciones-vacio-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.notificaciones-vacio h3 {
+  margin: 0 0 8px;
+  color: #334155;
+  font-size: 17px;
+}
+
+.notificaciones-vacio p {
+  max-width: 430px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notificaciones-cargando {
+  display: inline-block;
+  width: 27px;
+  height: 27px;
+  border: 3px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: notificaciones-giro 0.8s linear infinite;
+}
+
+.notificaciones-error {
+  padding: 14px 17px;
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+@keyframes notificaciones-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .notificaciones-contenedor {
+    padding: 25px 16px 40px;
+  }
+
+  .notificaciones-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notificaciones-encabezado h1 {
+    font-size: 24px;
+  }
+
+  .notificaciones-resumen {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .notificaciones-actualizacion {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .notificaciones-listado {
+    padding: 17px;
+  }
+
+  .notificacion-tarjeta {
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .notificacion-contenido {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .notificacion-marcar {
+    margin-left: 57px;
+  }
+}
