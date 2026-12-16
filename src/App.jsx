@@ -15,6 +15,7 @@ import RutaProtegida from "./components/RutaProtegida";
 import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import ReportarPlagio from "./pages/ReportarPlagio";
+import Casos from "./pages/Casos";
 
 function App() {
   return (
@@ -70,6 +71,15 @@ function App() {
                 </RutaProtegida>
               }
             />
+
+            <Route
+  path="/casos"
+  element={
+    <RutaProtegida>
+      <Casos />
+    </RutaProtegida>
+  }
+/>
 
         <Route
           path="*"
