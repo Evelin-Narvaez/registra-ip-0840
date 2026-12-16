@@ -8,6 +8,7 @@ function Registro() {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [tipo, setTipo] = useState("");
+  const [rol, setRol] = useState("Creador");
   const [errores, setErrores] = useState([]);
 
   function manejarRegistro(e) {
@@ -40,7 +41,9 @@ function Registro() {
     const usuario = {
       nombre: nombre.trim(),
       correo: correo.trim(),
-      tipo: tipo
+      tipo: tipo,
+      rol,
+      id: correo.trim().toLowerCase()
     };
 
     localStorage.setItem(
@@ -113,6 +116,16 @@ function Registro() {
                 <option value="Escritor">Escritor</option>
                 <option value="Cineasta">Cineasta</option>
               </select>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="rol">Rol de prueba (Práctica 8)</label>
+              <select id="rol" value={rol} onChange={(e) => setRol(e.target.value)}>
+                <option value="Creador">Creador</option>
+                <option value="Moderador">Moderador</option>
+                <option value="Administrador">Administrador</option>
+              </select>
+              <small>Selector para probar los permisos del proyecto académico.</small>
             </div>
 
             <div aria-live="polite" className="errores">

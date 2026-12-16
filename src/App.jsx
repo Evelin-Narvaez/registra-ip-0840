@@ -1,4 +1,3 @@
-
 import "./App.css";
 
 import {
@@ -16,6 +15,8 @@ import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import ReportarPlagio from "./pages/ReportarPlagio";
 import Casos from "./pages/Casos";
+import CentroNotificaciones from "./pages/CentroNotificaciones";
+import Usuarios from "./pages/Usuarios";
 
 function App() {
   return (
@@ -81,6 +82,9 @@ function App() {
   }
 />
 
+        <Route path="/notificaciones" element={<RutaProtegida><CentroNotificaciones /></RutaProtegida>} />
+        <Route path="/usuarios" element={<RutaProtegida roles={["Administrador"]}><Usuarios /></RutaProtegida>} />
+
         <Route
           path="*"
           element={<Navigate to="/" replace />}
@@ -92,4 +96,3 @@ function App() {
 }
 
 export default App;
-
