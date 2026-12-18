@@ -1,11 +1,11 @@
-
+﻿
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import "../components/CentroNotificaciones.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 function CentroNotificaciones() {
   const navigate = useNavigate();
@@ -125,13 +125,13 @@ function CentroNotificaciones() {
             className="notificaciones-volver"
             onClick={() => navigate("/dashboard")}
           >
-            ← Volver al panel
+            â† Volver al panel
           </button>
         </header>
 
         <section className="notificaciones-resumen">
           <div className="notificaciones-icono">
-            <span>♢</span>
+            <span>â™¢</span>
           </div>
 
           <div className="notificaciones-resumen-texto">
@@ -141,7 +141,7 @@ function CentroNotificaciones() {
 
           <div className="notificaciones-actualizacion">
             <span className="notificaciones-punto"></span>
-            Actualización automática cada 10 segundos
+            ActualizaciÃ³n automÃ¡tica cada 10 segundos
           </div>
         </section>
 
@@ -156,7 +156,7 @@ function CentroNotificaciones() {
             <div>
               <h2>Tus notificaciones</h2>
               <p>
-                {notificaciones.length} notificación(es) recibida(s)
+                {notificaciones.length} notificaciÃ³n(es) recibida(s)
               </p>
             </div>
           </div>
@@ -168,10 +168,10 @@ function CentroNotificaciones() {
             </div>
           ) : notificaciones.length === 0 ? (
             <div className="notificaciones-vacio">
-              <div className="notificaciones-vacio-icono">♧</div>
-              <h3>No tienes notificaciones todavía</h3>
+              <div className="notificaciones-vacio-icono">â™§</div>
+              <h3>No tienes notificaciones todavÃ­a</h3>
               <p>
-                Aquí aparecerán las alertas sobre coincidencias y cambios
+                AquÃ­ aparecerÃ¡n las alertas sobre coincidencias y cambios
                 en el estado de tus casos.
               </p>
             </div>
@@ -185,14 +185,14 @@ function CentroNotificaciones() {
                   }`}
                 >
                   <div className="notificacion-icono">
-                    {n.tipo === "cambio_estado" ? "↻" : "!"}
+                    {n.tipo === "cambio_estado" ? "â†»" : "!"}
                   </div>
 
                   <div className="notificacion-contenido">
                     <div className="notificacion-titulo-fila">
                       <h3>
                         {n.tipo === "cambio_estado"
-                          ? "Actualización de expediente"
+                          ? "ActualizaciÃ³n de expediente"
                           : "Nueva coincidencia reportada"}
                       </h3>
 
@@ -206,7 +206,7 @@ function CentroNotificaciones() {
                     <p>{n.mensaje}</p>
 
                     <span className="notificacion-fecha">
-                      ◷ {formatearFecha(n.fecha)}
+                      â—· {formatearFecha(n.fecha)}
                     </span>
                   </div>
 
@@ -215,13 +215,13 @@ function CentroNotificaciones() {
                       className="notificacion-marcar"
                       onClick={() => marcarLeida(n.id)}
                     >
-                      Marcar como leída
+                      Marcar como leÃ­da
                     </button>
                   )}
 
                   {n.leida && (
                     <span className="notificacion-estado-leida">
-                      ✓ Leída
+                      âœ“ LeÃ­da
                     </span>
                   )}
                 </article>
@@ -236,3 +236,4 @@ function CentroNotificaciones() {
 }
 
 export default CentroNotificaciones;
+

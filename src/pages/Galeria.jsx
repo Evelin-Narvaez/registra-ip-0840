@@ -1,29 +1,29 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { generarCertificado } from "../utils/generarCertificado";
 import "./Galeria.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 const CATEGORIAS = [
   "Todas",
-  "Diseño",
-  "Fotografía",
+  "DiseÃ±o",
+  "FotografÃ­a",
   "Escritura",
   "Cine",
 ];
 
-// Normalizar categorías anteriores sin modificar los datos originales.
+// Normalizar categorÃ­as anteriores sin modificar los datos originales.
 function normalizarCategoria(categoria) {
   const equivalencias = {
-    "Artes visuales": "Diseño",
+    "Artes visuales": "DiseÃ±o",
     "Literatura": "Escritura",
     "Audiovisual": "Cine",
   };
 
-  return equivalencias[categoria] || categoria || "Sin categoría";
+  return equivalencias[categoria] || categoria || "Sin categorÃ­a";
 }
 
 // Identificar el tipo de archivo.
@@ -106,7 +106,7 @@ function Galeria() {
 
         if (componenteActivo) {
           setError(
-            err.message || "Ocurrió un error al consultar las obras."
+            err.message || "OcurriÃ³ un error al consultar las obras."
           );
         }
       } finally {
@@ -124,17 +124,17 @@ function Galeria() {
   }, []);
 
   // =========================================
-  // ESTADÍSTICAS DE LA COLECCIÓN
+  // ESTADÃSTICAS DE LA COLECCIÃ“N
   // =========================================
 
   // Total de obras registradas en el backend.
   const totalObras = obras.length;
 
-  // Número de categorías diferentes.
+  // NÃºmero de categorÃ­as diferentes.
   const totalCategorias = new Set(
     obras
       .map((obra) => normalizarCategoria(obra.categoria))
-      .filter((item) => item !== "Sin categoría")
+      .filter((item) => item !== "Sin categorÃ­a")
   ).size;
 
   // Cantidad de obras que coinciden con los filtros.
@@ -164,7 +164,7 @@ function Galeria() {
   }, [obras, busqueda, categoria]);
 
   // =========================================
-  // BÚSQUEDA, FILTROS Y ORDENAMIENTO
+  // BÃšSQUEDA, FILTROS Y ORDENAMIENTO
   // =========================================
 
   const obrasFiltradas = useMemo(() => {
@@ -236,7 +236,7 @@ function Galeria() {
 
   async function descargarCertificado(obra) {
     if (!obra?.folio) {
-      alert("No se encontró el folio de esta obra.");
+      alert("No se encontrÃ³ el folio de esta obra.");
       return;
     }
 
@@ -267,14 +267,14 @@ function Galeria() {
             <div className="galeria-migas">
               <span>REGISTRA-IP</span>
               <span>/</span>
-              <span>COLECCIÓN</span>
+              <span>COLECCIÃ“N</span>
             </div>
 
             <span className="galeria-etiqueta">
               PORTAFOLIO DIGITAL
             </span>
 
-            <h1>Galería de obras</h1>
+            <h1>GalerÃ­a de obras</h1>
 
             <p>
               Explora, organiza y consulta todas tus creaciones
@@ -290,7 +290,7 @@ function Galeria() {
               className="galeria-btn-secundario"
               onClick={() => navigate("/dashboard")}
             >
-              <span>←</span> Panel
+              <span>â†</span> Panel
             </button>
 
             <button
@@ -298,21 +298,21 @@ function Galeria() {
               className="galeria-btn-salir"
               onClick={cerrarSesion}
             >
-              <span>↪</span> Cerrar sesión
+              <span>â†ª</span> Cerrar sesiÃ³n
             </button>
 
           </div>
         </header>
 
         {/* =====================================
-            TARJETAS DE ESTADÍSTICAS
+            TARJETAS DE ESTADÃSTICAS
         ===================================== */}
 
         <section className="galeria-estadisticas">
 
           <article className="galeria-stat">
             <div className="galeria-stat-icon azul">
-              ▧
+              â–§
             </div>
 
             <div>
@@ -328,7 +328,7 @@ function Galeria() {
 
           <article className="galeria-stat">
             <div className="galeria-stat-icon verde">
-              ✓
+              âœ“
             </div>
 
             <div>
@@ -344,24 +344,24 @@ function Galeria() {
 
           <article className="galeria-stat">
             <div className="galeria-stat-icon naranja">
-              ◇
+              â—‡
             </div>
 
             <div>
-              <span>Categorías utilizadas</span>
+              <span>CategorÃ­as utilizadas</span>
 
               <strong>
                 {totalCategorias}
               </strong>
 
-              <small>Tipos de creación registrados</small>
+              <small>Tipos de creaciÃ³n registrados</small>
             </div>
           </article>
 
         </section>
 
         {/* =====================================
-            PANEL DE BÚSQUEDA Y FILTROS
+            PANEL DE BÃšSQUEDA Y FILTROS
         ===================================== */}
 
         <section className="galeria-panel-filtros">
@@ -370,13 +370,13 @@ function Galeria() {
 
             <div>
               <span className="galeria-etiqueta">
-                EXPLORAR COLECCIÓN
+                EXPLORAR COLECCIÃ“N
               </span>
 
               <h2>Encuentra una obra</h2>
 
               <p>
-                Utiliza la búsqueda y los filtros para localizar tus registros.
+                Utiliza la bÃºsqueda y los filtros para localizar tus registros.
               </p>
             </div>
 
@@ -388,12 +388,12 @@ function Galeria() {
             <label className="galeria-busqueda">
 
               <span className="galeria-icono-busqueda">
-                ⌕
+                âŒ•
               </span>
 
               <input
                 type="search"
-                placeholder="Buscar por título, autor, folio o categoría..."
+                placeholder="Buscar por tÃ­tulo, autor, folio o categorÃ­a..."
                 value={busqueda}
                 onChange={(evento) => setBusqueda(evento.target.value)}
                 aria-label="Buscar obras"
@@ -404,9 +404,9 @@ function Galeria() {
                   type="button"
                   className="galeria-limpiar-busqueda"
                   onClick={() => setBusqueda("")}
-                  aria-label="Limpiar búsqueda"
+                  aria-label="Limpiar bÃºsqueda"
                 >
-                  ×
+                  Ã—
                 </button>
               )}
 
@@ -425,11 +425,11 @@ function Galeria() {
                 onChange={(evento) => setOrden(evento.target.value)}
               >
                 <option value="recientes">
-                  Más recientes
+                  MÃ¡s recientes
                 </option>
 
                 <option value="antiguas">
-                  Más antiguas
+                  MÃ¡s antiguas
                 </option>
               </select>
 
@@ -437,11 +437,11 @@ function Galeria() {
 
           </div>
 
-          {/* CATEGORÍAS */}
+          {/* CATEGORÃAS */}
           <div className="galeria-categorias">
 
             <span className="galeria-filtro-label">
-              Categorías
+              CategorÃ­as
             </span>
 
             <div className="galeria-botones-categoria">
@@ -465,13 +465,13 @@ function Galeria() {
         </section>
 
         {/* =====================================
-            RESULTADOS DE LA COLECCIÓN
+            RESULTADOS DE LA COLECCIÃ“N
         ===================================== */}
 
         <div className="galeria-resultados">
 
           <div>
-            <h2>Mi colección</h2>
+            <h2>Mi colecciÃ³n</h2>
 
             <p>
               {cargando
@@ -490,7 +490,7 @@ function Galeria() {
               className="galeria-limpiar-filtros"
               onClick={limpiarFiltros}
             >
-              Limpiar filtros ×
+              Limpiar filtros Ã—
             </button>
           )}
 
@@ -505,7 +505,7 @@ function Galeria() {
 
             <div className="galeria-spinner"></div>
 
-            <strong>Cargando tu colección</strong>
+            <strong>Cargando tu colecciÃ³n</strong>
 
             <p>
               Estamos preparando tus obras registradas.
@@ -523,7 +523,7 @@ function Galeria() {
 
             <span className="galeria-estado-icono">!</span>
 
-            <h2>No fue posible cargar la galería</h2>
+            <h2>No fue posible cargar la galerÃ­a</h2>
 
             <p>{error}</p>
 
@@ -539,18 +539,18 @@ function Galeria() {
         )}
 
         {/* =====================================
-            GALERÍA VACÍA
+            GALERÃA VACÃA
         ===================================== */}
 
         {!cargando && !error && obras.length === 0 && (
           <div className="galeria-estado">
 
-            <span className="galeria-estado-icono">▧</span>
+            <span className="galeria-estado-icono">â–§</span>
 
-            <h2>Tu galería está vacía</h2>
+            <h2>Tu galerÃ­a estÃ¡ vacÃ­a</h2>
 
             <p>
-              Registra una creación para comenzar tu colección.
+              Registra una creaciÃ³n para comenzar tu colecciÃ³n.
             </p>
 
             <button
@@ -558,7 +558,7 @@ function Galeria() {
               className="galeria-btn-principal"
               onClick={() => navigate("/registrar-obra")}
             >
-              ＋ Registrar obra
+              ï¼‹ Registrar obra
             </button>
 
           </div>
@@ -573,12 +573,12 @@ function Galeria() {
           obrasFiltradas.length === 0 && (
             <div className="galeria-estado">
 
-              <span className="galeria-estado-icono">⌕</span>
+              <span className="galeria-estado-icono">âŒ•</span>
 
               <h2>No encontramos coincidencias</h2>
 
               <p>
-                Prueba con otro término o selecciona una categoría diferente.
+                Prueba con otro tÃ©rmino o selecciona una categorÃ­a diferente.
               </p>
 
               <button
@@ -586,7 +586,7 @@ function Galeria() {
                 className="galeria-btn-principal"
                 onClick={limpiarFiltros}
               >
-                Limpiar búsqueda
+                Limpiar bÃºsqueda
               </button>
 
             </div>
@@ -599,7 +599,7 @@ function Galeria() {
         {!cargando && !error && obrasFiltradas.length > 0 && (
           <section
             className="galeria-grid"
-            aria-label="Colección de obras"
+            aria-label="ColecciÃ³n de obras"
           >
 
             {obrasFiltradas.map((obra) => {
@@ -634,8 +634,8 @@ function Galeria() {
                       <div className="galeria-archivo">
 
                         <span>
-                          {tipo === "pdf" ? "📄" :
-                            tipo === "video" ? "🎬" : "📁"}
+                          {tipo === "pdf" ? "ðŸ“„" :
+                            tipo === "video" ? "ðŸŽ¬" : "ðŸ“"}
                         </span>
 
                         <small>
@@ -654,12 +654,12 @@ function Galeria() {
                     </span>
 
                     <span className="galeria-imagen-overlay">
-                      Consultar obra →
+                      Consultar obra â†’
                     </span>
 
                   </button>
 
-                  {/* INFORMACIÓN DE LA OBRA */}
+                  {/* INFORMACIÃ“N DE LA OBRA */}
                   <div className="galeria-card-contenido">
 
                     <div className="galeria-card-cabecera">
@@ -669,7 +669,7 @@ function Galeria() {
                     </div>
 
                     <h3>
-                      {obra.titulo || "Obra sin título"}
+                      {obra.titulo || "Obra sin tÃ­tulo"}
                     </h3>
 
                     <p className="galeria-autor">
@@ -710,7 +710,7 @@ function Galeria() {
                       >
                         {descargandoFolio === obra.folio
                           ? "Generando PDF..."
-                          : "↓ Descargar certificado"}
+                          : "â†“ Descargar certificado"}
                       </button>
 
                     </div>
@@ -724,12 +724,12 @@ function Galeria() {
           </section>
         )}
 
-        {/* PIE DE GALERÍA */}
+        {/* PIE DE GALERÃA */}
         <footer className="galeria-footer">
           <strong>REGISTRA-IP</strong>
 
           <span>
-            Sistema de registro y verificación de autoría.
+            Sistema de registro y verificaciÃ³n de autorÃ­a.
           </span>
         </footer>
 
@@ -759,13 +759,13 @@ function Galeria() {
               onClick={() => setSeleccionada(null)}
               aria-label="Cerrar detalles"
             >
-              ×
+              Ã—
             </button>
 
             <div className="galeria-modal-encabezado">
 
               <span className="galeria-etiqueta">
-                INFORMACIÓN DEL REGISTRO
+                INFORMACIÃ“N DEL REGISTRO
               </span>
 
               <span className="galeria-modal-folio">
@@ -775,7 +775,7 @@ function Galeria() {
             </div>
 
             <h2 id="detalle-titulo">
-              {seleccionada.titulo || "Obra sin título"}
+              {seleccionada.titulo || "Obra sin tÃ­tulo"}
             </h2>
 
             {/* VISTA PREVIA */}
@@ -802,7 +802,7 @@ function Galeria() {
               </div>
 
               <div>
-                <span>Categoría</span>
+                <span>CategorÃ­a</span>
                 <strong>
                   {normalizarCategoria(seleccionada.categoria)}
                 </strong>
@@ -823,10 +823,10 @@ function Galeria() {
               </div>
 
               <div className="galeria-detalle-completo">
-                <span>Descripción</span>
+                <span>DescripciÃ³n</span>
 
                 <p>
-                  {seleccionada.descripcion || "Sin descripción disponible."}
+                  {seleccionada.descripcion || "Sin descripciÃ³n disponible."}
                 </p>
               </div>
 
@@ -862,7 +862,7 @@ function Galeria() {
   >
     {descargandoFolio === seleccionada.folio
       ? "Generando PDF..."
-      : "↓ Descargar certificado PDF"}
+      : "â†“ Descargar certificado PDF"}
   </button>
 
 
@@ -875,7 +875,7 @@ function Galeria() {
     navigate(`/comparador/${folio}`);
   }}
 >
-  <span className="icono-comparar">⇄</span>
+  <span className="icono-comparar">â‡„</span>
   Analizar similitud
 </button>
 
@@ -893,3 +893,4 @@ function Galeria() {
 }
 
 export default Galeria;
+

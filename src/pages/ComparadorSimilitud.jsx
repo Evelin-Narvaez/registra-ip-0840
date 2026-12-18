@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../components/Layout";
 import "./ComparadorSimilitud.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 function ComparadorSimilitud() {
   const { folio } = useParams();
@@ -81,12 +81,12 @@ const reportarPlagio = (obra) => {
       <p className="comparador-folio">{obra.folio}</p>
 
       <p><strong>Autor:</strong> {obra.autor || "No disponible"}</p>
-      <p><strong>Categoría:</strong> {obra.categoria || "No disponible"}</p>
+      <p><strong>CategorÃ­a:</strong> {obra.categoria || "No disponible"}</p>
       <p><strong>Fecha:</strong> {formatearFecha(obra.fechaRegistro)}</p>
 
       <p className="comparador-descripcion">
-        <strong>Descripción:</strong><br />
-        {obra.descripcion || "Sin descripción"}
+        <strong>DescripciÃ³n:</strong><br />
+        {obra.descripcion || "Sin descripciÃ³n"}
       </p>
 
       {obra.archivo && (
@@ -107,7 +107,7 @@ const reportarPlagio = (obra) => {
       <main className="comparador-contenedor">
         <header className="comparador-encabezado">
           <div>
-            <p className="comparador-superior">ANÁLISIS DE OBRAS</p>
+            <p className="comparador-superior">ANÃLISIS DE OBRAS</p>
             <h1>Comparador de similitud</h1>
             <p>
               Revisa las coincidencias de texto entre la obra seleccionada
@@ -119,7 +119,7 @@ const reportarPlagio = (obra) => {
             className="comparador-volver"
             onClick={() => navigate("/galeria")}
           >
-            Volver a la galería
+            Volver a la galerÃ­a
           </button>
         </header>
 
@@ -145,7 +145,7 @@ const reportarPlagio = (obra) => {
 
               {/* NUEVA LEYENDA DE NIVELES DE SIMILITUD */}
               <div className="comparador-leyenda">
-                <h3>Guía de niveles de similitud</h3>
+                <h3>GuÃ­a de niveles de similitud</h3>
 
                 <div className="comparador-leyenda-items">
                   <div className="comparador-leyenda-item">
@@ -168,7 +168,7 @@ const reportarPlagio = (obra) => {
                     <span className="leyenda-indicador rojo"></span>
                     <div>
                       <strong>Similitud alta</strong>
-                      <p>Más del 70%</p>
+                      <p>MÃ¡s del 70%</p>
                     </div>
                   </div>
                 </div>
@@ -236,9 +236,9 @@ const reportarPlagio = (obra) => {
             </section>
 
             <p className="comparador-nota">
-              Nota: este comparador utiliza una simulación educativa de
+              Nota: este comparador utiliza una simulaciÃ³n educativa de
               similitud textual. Sus resultados no constituyen una
-              determinación profesional de plagio.
+              determinaciÃ³n profesional de plagio.
             </p>
           </>
         )}

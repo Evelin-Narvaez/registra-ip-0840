@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { generarCertificado } from "../utils/generarCertificado";
 import "./Dashboard.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ function Dashboard() {
         );
       } catch (err) {
         console.error(err);
-        setError(err.message || "Ocurrió un error al cargar las obras.");
+        setError(err.message || "OcurriÃ³ un error al cargar las obras.");
       } finally {
         setCargando(false);
       }
@@ -67,7 +67,7 @@ function Dashboard() {
     );
   }, [obras, usuario, rolActual]);
 
-  // Ordenar las obras de la más reciente a la más antigua.
+  // Ordenar las obras de la mÃ¡s reciente a la mÃ¡s antigua.
   const obrasOrdenadas = useMemo(() => {
     return [...obrasVisibles].sort((a, b) => {
       const fechaA = new Date(a.fechaRegistro || 0).getTime();
@@ -76,7 +76,7 @@ function Dashboard() {
     });
   }, [obrasVisibles]);
 
-  // Obtener las categorías existentes.
+  // Obtener las categorÃ­as existentes.
   const categorias = useMemo(() => {
     const unicas = [
       ...new Set(obrasVisibles.map((obra) => obra.categoria).filter(Boolean))
@@ -85,7 +85,7 @@ function Dashboard() {
     return ["Todas", ...unicas.sort((a, b) => a.localeCompare(b, "es"))];
   }, [obrasVisibles]);
 
-  // Buscar por título, folio, autor o categoría.
+  // Buscar por tÃ­tulo, folio, autor o categorÃ­a.
   const obrasFiltradas = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
 
@@ -132,7 +132,7 @@ function Dashboard() {
   // Generar certificado PDF.
   async function descargarCertificado(obra) {
     if (!obra?.folio) {
-      alert("No se encontró el folio de esta obra.");
+      alert("No se encontrÃ³ el folio de esta obra.");
       return;
     }
 
@@ -194,7 +194,7 @@ function Dashboard() {
             <span className="profile-welcome">Bienvenida a tu espacio</span>
             <h1>{usuario?.nombre || "Creador"}</h1>
             <p>
-              Administra tus registros y mantén tus creaciones protegidas.
+              Administra tus registros y mantÃ©n tus creaciones protegidas.
             </p>
           </div>
 
@@ -203,7 +203,7 @@ function Dashboard() {
           <div className="profile-section-title">MI CUENTA</div>
 
           <div className="profile-data">
-            <span className="profile-data-icon">♙</span>
+            <span className="profile-data-icon">â™™</span>
             <div>
               <span>Nombre completo</span>
               <strong>{usuario?.nombre || "No disponible"}</strong>
@@ -211,15 +211,15 @@ function Dashboard() {
           </div>
 
           <div className="profile-data">
-            <span className="profile-data-icon">✉</span>
+            <span className="profile-data-icon">âœ‰</span>
             <div>
-              <span>Correo electrónico</span>
+              <span>Correo electrÃ³nico</span>
               <strong>{usuario?.correo || "No disponible"}</strong>
             </div>
           </div>
 
           <div className="profile-data">
-            <span className="profile-data-icon">✎</span>
+            <span className="profile-data-icon">âœŽ</span>
             <div>
               <span>Tipo de creador</span>
               <strong>{usuario?.tipo || "No disponible"}</strong>
@@ -229,7 +229,7 @@ function Dashboard() {
           <div className="profile-divider"></div>
 
           <div className="profile-data">
-            <span className="profile-data-icon">♧</span>
+            <span className="profile-data-icon">â™§</span>
             <div><span>Rol asignado</span><strong>{rolActual}</strong></div>
           </div>
 
@@ -239,7 +239,7 @@ function Dashboard() {
               className="dashboard-btn dashboard-btn-primary"
               onClick={() => navigate("/registrar-obra")}
             >
-              <span>＋</span>
+              <span>ï¼‹</span>
               Registrar nueva obra
             </button>
 
@@ -248,8 +248,8 @@ function Dashboard() {
               className="dashboard-btn dashboard-btn-secondary"
               onClick={() => navigate("/galeria")}
             >
-              <span>▦</span>
-              Ver galería completa
+              <span>â–¦</span>
+              Ver galerÃ­a completa
             </button>
 
             <button
@@ -257,7 +257,7 @@ function Dashboard() {
               className="dashboard-btn dashboard-btn-secondary"
               onClick={() => navigate("/notificaciones")}
             >
-              <span>♢</span>
+              <span>â™¢</span>
               Centro de notificaciones
             </button>
 
@@ -267,8 +267,8 @@ function Dashboard() {
                 className="dashboard-btn dashboard-btn-secondary"
                 onClick={() => navigate("/casos")}
               >
-                <span>▦</span>
-                Gestión de casos
+                <span>â–¦</span>
+                GestiÃ³n de casos
               </button>
             )}
 
@@ -278,8 +278,8 @@ function Dashboard() {
                 className="dashboard-btn dashboard-btn-secondary"
                 onClick={() => navigate("/usuarios")}
               >
-                <span>♙</span>
-                Gestión de usuarios
+                <span>â™™</span>
+                GestiÃ³n de usuarios
               </button>
             )}
 
@@ -288,16 +288,16 @@ function Dashboard() {
               className="dashboard-btn dashboard-btn-logout"
               onClick={cerrarSesion}
             >
-              <span>↪</span>
-              Cerrar sesión
+              <span>â†ª</span>
+              Cerrar sesiÃ³n
             </button>
           </div>
 
           <div className="profile-note">
-            <span>✦</span>
+            <span>âœ¦</span>
             <p>
               REGISTRA-IP
-              <small>Tu creatividad, tu autoría.</small>
+              <small>Tu creatividad, tu autorÃ­a.</small>
             </p>
           </div>
 
@@ -316,7 +316,7 @@ function Dashboard() {
               <h2>Panel de control</h2>
 
               <p>
-                Bienvenida. Aquí puedes administrar tus creaciones y
+                Bienvenida. AquÃ­ puedes administrar tus creaciones y
                 consultar tus certificados de registro.
               </p>
             </div>
@@ -326,37 +326,37 @@ function Dashboard() {
               className="heading-register-btn"
               onClick={() => navigate("/registrar-obra")}
             >
-              <span>＋</span> Nueva obra
+              <span>ï¼‹</span> Nueva obra
             </button>
           </header>
 
-          {/* TARJETAS DE ESTADÍSTICAS */}
+          {/* TARJETAS DE ESTADÃSTICAS */}
           <section className="dashboard-stats">
 
             <article className="stat-card stat-blue">
-              <div className="stat-icon">▧</div>
+              <div className="stat-icon">â–§</div>
               <div className="stat-information">
                 <span>Obras registradas</span>
-                <strong>{cargando ? "—" : obrasVisibles.length}</strong>
+                <strong>{cargando ? "â€”" : obrasVisibles.length}</strong>
                 <small>Total de creaciones</small>
               </div>
             </article>
 
             <article className="stat-card stat-green">
-              <div className="stat-icon">✓</div>
+              <div className="stat-icon">âœ“</div>
               <div className="stat-information">
                 <span>Certificados disponibles</span>
-                <strong>{cargando ? "—" : obrasVisibles.length}</strong>
+                <strong>{cargando ? "â€”" : obrasVisibles.length}</strong>
                 <small>Una descarga por obra</small>
               </div>
             </article>
 
             <article className="stat-card stat-orange">
-              <div className="stat-icon">◇</div>
+              <div className="stat-icon">â—‡</div>
               <div className="stat-information">
-                <span>Categorías utilizadas</span>
-                <strong>{cargando ? "—" : totalCategorias}</strong>
-                <small>Tipos de creación</small>
+                <span>CategorÃ­as utilizadas</span>
+                <strong>{cargando ? "â€”" : totalCategorias}</strong>
+                <small>Tipos de creaciÃ³n</small>
               </div>
             </article>
 
@@ -368,7 +368,7 @@ function Dashboard() {
             <div className="recent-header">
               <div>
                 <span className="dashboard-eyebrow">
-                  TU COLECCIÓN PERSONAL
+                  TU COLECCIÃ“N PERSONAL
                 </span>
 
                 <h2>Mi portafolio</h2>
@@ -385,18 +385,18 @@ function Dashboard() {
                 className="view-all-btn"
                 onClick={() => navigate("/galeria")}
               >
-                Explorar galería <span>→</span>
+                Explorar galerÃ­a <span>â†’</span>
               </button>
             </div>
 
-            {/* BÚSQUEDA Y FILTROS */}
+            {/* BÃšSQUEDA Y FILTROS */}
             <div className="portfolio-filters">
 
               <label className="portfolio-search">
-                <span>⌕</span>
+                <span>âŒ•</span>
                 <input
                   type="search"
-                  placeholder="Buscar por título, folio, autor o categoría..."
+                  placeholder="Buscar por tÃ­tulo, folio, autor o categorÃ­a..."
                   value={busqueda}
                   onChange={(evento) => setBusqueda(evento.target.value)}
                   aria-label="Buscar obras"
@@ -404,15 +404,15 @@ function Dashboard() {
               </label>
 
               <label className="portfolio-category">
-                <span className="filter-label">Categoría</span>
+                <span className="filter-label">CategorÃ­a</span>
                 <select
                   value={categoria}
                   onChange={(evento) => setCategoria(evento.target.value)}
-                  aria-label="Filtrar por categoría"
+                  aria-label="Filtrar por categorÃ­a"
                 >
                   {categorias.map((cat) => (
                     <option key={cat} value={cat}>
-                      {cat === "Todas" ? "Todas las categorías" : cat}
+                      {cat === "Todas" ? "Todas las categorÃ­as" : cat}
                     </option>
                   ))}
                 </select>
@@ -423,7 +423,7 @@ function Dashboard() {
             <div className="portfolio-results">
               <span>
                 {cargando
-                  ? "Consultando colección..."
+                  ? "Consultando colecciÃ³n..."
                   : `${obrasFiltradas.length} ${
                       obrasFiltradas.length === 1 ? "obra encontrada" : "obras encontradas"
                     }`}
@@ -431,7 +431,7 @@ function Dashboard() {
 
               {(busqueda || categoria !== "Todas") && (
                 <button type="button" onClick={limpiarFiltros}>
-                  Limpiar filtros ×
+                  Limpiar filtros Ã—
                 </button>
               )}
             </div>
@@ -440,7 +440,7 @@ function Dashboard() {
             {cargando && (
               <div className="dashboard-message" role="status">
                 <span className="loading-spinner"></span>
-                <strong>Cargando tu colección</strong>
+                <strong>Cargando tu colecciÃ³n</strong>
                 <p>Estamos preparando tus obras registradas.</p>
               </div>
             )}
@@ -463,18 +463,18 @@ function Dashboard() {
             {/* SIN OBRAS */}
             {!cargando && !error && obrasVisibles.length === 0 && (
               <div className="dashboard-empty">
-                <span className="empty-icon">▧</span>
-                <h3>Tu portafolio está vacío</h3>
+                <span className="empty-icon">â–§</span>
+                <h3>Tu portafolio estÃ¡ vacÃ­o</h3>
                 <p>
-                  Registra tu primera creación para comenzar a construir
-                  tu colección personal.
+                  Registra tu primera creaciÃ³n para comenzar a construir
+                  tu colecciÃ³n personal.
                 </p>
                 <button
                   type="button"
                   className="dashboard-btn dashboard-btn-primary"
                   onClick={() => navigate("/registrar-obra")}
                 >
-                  ＋ Registrar mi primera obra
+                  ï¼‹ Registrar mi primera obra
                 </button>
               </div>
             )}
@@ -482,17 +482,17 @@ function Dashboard() {
             {/* SIN RESULTADOS */}
             {!cargando && !error && obrasVisibles.length > 0 && obrasFiltradas.length === 0 && (
               <div className="dashboard-empty">
-                <span className="empty-icon">⌕</span>
+                <span className="empty-icon">âŒ•</span>
                 <h3>No encontramos coincidencias</h3>
                 <p>
-                  Intenta cambiar las palabras de búsqueda o la categoría.
+                  Intenta cambiar las palabras de bÃºsqueda o la categorÃ­a.
                 </p>
                 <button
                   type="button"
                   className="dashboard-btn dashboard-btn-secondary"
                   onClick={limpiarFiltros}
                 >
-                  Limpiar búsqueda
+                  Limpiar bÃºsqueda
                 </button>
               </div>
             )}
@@ -516,23 +516,23 @@ function Dashboard() {
                         />
                       ) : (
                         <div className="recent-image-placeholder">
-                          <span>▧</span>
+                          <span>â–§</span>
                           <small>Sin imagen disponible</small>
                         </div>
                       )}
 
                       <span className="image-category">
-                        {obra.categoria || "Sin categoría"}
+                        {obra.categoria || "Sin categorÃ­a"}
                       </span>
                     </div>
 
                     <div className="recent-content">
 
                       <span className="category-badge">
-                        {obra.categoria || "Sin categoría"}
+                        {obra.categoria || "Sin categorÃ­a"}
                       </span>
 
-                      <h3>{obra.titulo || "Obra sin título"}</h3>
+                      <h3>{obra.titulo || "Obra sin tÃ­tulo"}</h3>
 
                       <p className="recent-author">
                         {obra.autor || usuario?.nombre || "Autor no disponible"}
@@ -543,7 +543,7 @@ function Dashboard() {
                       </p>
 
                       <p className="recent-date">
-                        <span>▢</span>
+                        <span>â–¢</span>
                         {formatearFecha(obra.fechaRegistro)}
                       </p>
 
@@ -564,7 +564,7 @@ function Dashboard() {
                         >
                           {descargandoFolio === obra.folio
                             ? "Generando PDF..."
-                            : "↓ Descargar certificado"}
+                            : "â†“ Descargar certificado"}
                         </button>
                       </div>
 
@@ -580,7 +580,7 @@ function Dashboard() {
           {/* PIE DEL PANEL */}
           <footer className="dashboard-footer">
             <strong>REGISTRA-IP</strong>
-            <span>Sistema de registro y verificación de autoría.</span>
+            <span>Sistema de registro y verificaciÃ³n de autorÃ­a.</span>
           </footer>
 
         </main>
@@ -606,12 +606,12 @@ function Dashboard() {
               onClick={() => setObraSeleccionada(null)}
               aria-label="Cerrar detalles"
             >
-              ×
+              Ã—
             </button>
 
             <div className="detail-modal-heading">
               <span className="dashboard-eyebrow">
-                INFORMACIÓN DEL REGISTRO
+                INFORMACIÃ“N DEL REGISTRO
               </span>
               <span className="detail-folio">
                 {obraSeleccionada.folio}
@@ -619,7 +619,7 @@ function Dashboard() {
             </div>
 
             <h2 id="detail-title">
-              {obraSeleccionada.titulo || "Obra sin título"}
+              {obraSeleccionada.titulo || "Obra sin tÃ­tulo"}
             </h2>
 
             {obraSeleccionada.archivo && (
@@ -642,9 +642,9 @@ function Dashboard() {
               </div>
 
               <div>
-                <span>Categoría</span>
+                <span>CategorÃ­a</span>
                 <strong>
-                  {obraSeleccionada.categoria || "Sin categoría"}
+                  {obraSeleccionada.categoria || "Sin categorÃ­a"}
                 </strong>
               </div>
 
@@ -659,9 +659,9 @@ function Dashboard() {
               </div>
 
               <div className="detail-description">
-                <span>Descripción de la obra</span>
+                <span>DescripciÃ³n de la obra</span>
                 <p>
-                  {obraSeleccionada.descripcion || "Sin descripción disponible."}
+                  {obraSeleccionada.descripcion || "Sin descripciÃ³n disponible."}
                 </p>
               </div>
 
@@ -691,7 +691,7 @@ function Dashboard() {
               >
                 {descargandoFolio === obraSeleccionada.folio
                   ? "Generando PDF..."
-                  : "↓ Descargar certificado PDF"}
+                  : "â†“ Descargar certificado PDF"}
               </button>
             </div>
 

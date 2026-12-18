@@ -1,15 +1,15 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import "./RegistrarObra.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 const pasos = [
   "Archivo",
-  "Información",
+  "InformaciÃ³n",
   "Vista previa",
-  "Confirmación"
+  "ConfirmaciÃ³n"
 ];
 
 function RegistrarObra() {
@@ -43,7 +43,7 @@ function RegistrarObra() {
 
     if (paso === 2 && !pasoInformacionValido) {
       setError(
-        "Escribe un título de al menos 5 caracteres y selecciona una categoría."
+        "Escribe un tÃ­tulo de al menos 5 caracteres y selecciona una categorÃ­a."
       );
       return;
     }
@@ -172,7 +172,7 @@ function RegistrarObra() {
               <h2>1. Carga tu archivo</h2>
               <p>
                 Selecciona el archivo digital que deseas registrar.
-                Tamaño máximo: 20 MB.
+                TamaÃ±o mÃ¡ximo: 20 MB.
               </p>
 
               <label className="file-upload">
@@ -201,30 +201,30 @@ function RegistrarObra() {
 
           {paso === 2 && (
             <div className="wizard-content">
-              <h2>2. Información de la obra</h2>
+              <h2>2. InformaciÃ³n de la obra</h2>
 
               <label>
-                Título de la obra *
+                TÃ­tulo de la obra *
                 <input
                   type="text"
                   value={titulo}
                   onChange={(e) => setTitulo(e.target.value)}
-                  placeholder="Escribe el título de tu obra"
+                  placeholder="Escribe el tÃ­tulo de tu obra"
                   maxLength={120}
                 />
               </label>
 
               <label>
-                Categoría *
+                CategorÃ­a *
                 <select
                   value={categoria}
                   onChange={(e) => setCategoria(e.target.value)}
                 >
-                  <option value="">Selecciona una categoría</option>
+                  <option value="">Selecciona una categorÃ­a</option>
                   <option value="Literatura">Literatura</option>
-                  <option value="Música">Música</option>
+                  <option value="MÃºsica">MÃºsica</option>
                   <option value="Artes visuales">Artes visuales</option>
-                  <option value="Fotografía">Fotografía</option>
+                  <option value="FotografÃ­a">FotografÃ­a</option>
                   <option value="Software">Software</option>
                   <option value="Audiovisual">Audiovisual</option>
                   <option value="Otra">Otra</option>
@@ -232,7 +232,7 @@ function RegistrarObra() {
               </label>
 
               <label>
-                Descripción de la obra
+                DescripciÃ³n de la obra
                 <textarea
                   value={descripcion}
                   onChange={(e) => setDescripcion(e.target.value)}
@@ -251,7 +251,7 @@ function RegistrarObra() {
           {paso === 3 && (
             <div className="wizard-content">
               <h2>3. Vista previa</h2>
-              <p>Revisa que la información sea correcta.</p>
+              <p>Revisa que la informaciÃ³n sea correcta.</p>
 
               <div className="preview-data">
                 <div>
@@ -260,19 +260,19 @@ function RegistrarObra() {
                 </div>
 
                 <div>
-                  <span>Título</span>
+                  <span>TÃ­tulo</span>
                   <strong>{titulo}</strong>
                 </div>
 
                 <div>
-                  <span>Categoría</span>
+                  <span>CategorÃ­a</span>
                   <strong>{categoria}</strong>
                 </div>
 
                 <div>
-                  <span>Descripción</span>
+                  <span>DescripciÃ³n</span>
                   <strong>
-                    {descripcion || "Sin descripción"}
+                    {descripcion || "Sin descripciÃ³n"}
                   </strong>
                 </div>
 
@@ -286,8 +286,8 @@ function RegistrarObra() {
 
           {paso === 4 && (
             <div className="wizard-content confirmation">
-              <div className="confirmation-icon">✓</div>
-              <h2>¡Obra registrada correctamente!</h2>
+              <div className="confirmation-icon">âœ“</div>
+              <h2>Â¡Obra registrada correctamente!</h2>
               <p>
                 Tu obra se ha guardado en REGISTRA-IP.
               </p>
@@ -360,3 +360,4 @@ function RegistrarObra() {
 }
 
 export default RegistrarObra;
+

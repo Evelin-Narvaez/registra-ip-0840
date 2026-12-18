@@ -1,15 +1,15 @@
-
+﻿
 import { useCallback, useEffect, useState } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import "./Casos.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 const ESTADOS = [
   { id: "Reportado", titulo: "Reportados", color: "reportado" },
-  { id: "En revisión", titulo: "En revisión", color: "revision" },
+  { id: "En revisiÃ³n", titulo: "En revisiÃ³n", color: "revision" },
   { id: "Resuelto", titulo: "Resueltos", color: "resuelto" }
 ];
 
@@ -27,7 +27,7 @@ function tiempoEnEstado(fecha) {
   if (horas < 24) return `${horas} h en este estado`;
 
   const dias = Math.floor(horas / 24);
-  return `${dias} días en este estado`;
+  return `${dias} dÃ­as en este estado`;
 }
 
 function Casos() {
@@ -239,7 +239,7 @@ function Casos() {
 
                           {lista.length === 0 && (
                             <p className="casos-empty">
-                              Arrastra aquí un expediente.
+                              Arrastra aquÃ­ un expediente.
                             </p>
                           )}
                         </div>
@@ -253,7 +253,7 @@ function Casos() {
         )}
 
         <footer className="casos-footer">
-          REGISTRA-IP · Gestión y seguimiento de casos
+          REGISTRA-IP Â· GestiÃ³n y seguimiento de casos
         </footer>
       </section>
     </Layout>
@@ -261,3 +261,4 @@ function Casos() {
 }
 
 export default Casos;
+

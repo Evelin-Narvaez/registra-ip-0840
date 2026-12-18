@@ -1,10 +1,10 @@
-
+﻿
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import "./Usuarios.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 const ROLES = ["Creador", "Moderador", "Administrador"];
 
 function Usuarios() {
@@ -84,9 +84,9 @@ function Usuarios() {
         <header className="usuarios-header">
           <div>
             <span className="usuarios-eyebrow">
-              REGISTRA-IP / ADMINISTRACIÓN
+              REGISTRA-IP / ADMINISTRACIÃ“N
             </span>
-            <h1>Gestión de usuarios</h1>
+            <h1>GestiÃ³n de usuarios</h1>
             <p>
               Administra los usuarios de prueba y asigna sus permisos
               dentro de la plataforma.
@@ -98,12 +98,12 @@ function Usuarios() {
             className="usuarios-back"
             onClick={() => navigate("/dashboard")}
           >
-            ← Volver al panel
+            â† Volver al panel
           </button>
         </header>
 
         <section className="usuarios-stats">
-          <div className="usuarios-stat-icon">♙</div>
+          <div className="usuarios-stat-icon">â™™</div>
           <div>
             <span>Usuarios registrados</span>
             <strong>{usuarios.length}</strong>
@@ -119,7 +119,7 @@ function Usuarios() {
                 Completa los datos para registrar un usuario de prueba.
               </p>
             </div>
-            <span className="usuarios-heading-icon">＋</span>
+            <span className="usuarios-heading-icon">ï¼‹</span>
           </div>
 
           <form className="usuarios-form" onSubmit={guardar}>
@@ -135,7 +135,7 @@ function Usuarios() {
             </label>
 
             <label className="usuarios-field">
-              <span>Correo electrónico</span>
+              <span>Correo electrÃ³nico</span>
               <input
                 type="email"
                 placeholder="usuario@correo.com"
@@ -164,7 +164,7 @@ function Usuarios() {
 
             {mensaje && (
               <div className="usuarios-alert usuarios-success" role="status">
-                ✓ {mensaje}
+                âœ“ {mensaje}
               </div>
             )}
 
@@ -206,7 +206,7 @@ function Usuarios() {
                 <thead>
                   <tr>
                     <th>Usuario</th>
-                    <th>Correo electrónico</th>
+                    <th>Correo electrÃ³nico</th>
                     <th>Rol asignado</th>
                   </tr>
                 </thead>
@@ -236,7 +236,7 @@ function Usuarios() {
         </section>
 
         <footer className="usuarios-footer">
-          REGISTRA-IP · Administración de usuarios y permisos
+          REGISTRA-IP Â· AdministraciÃ³n de usuarios y permisos
         </footer>
       </main>
     </Layout>
@@ -244,3 +244,4 @@ function Usuarios() {
 }
 
 export default Usuarios;
+

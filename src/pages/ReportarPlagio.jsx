@@ -1,9 +1,9 @@
-import { useLocation, useNavigate } from "react-router-dom";
+﻿import { useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Layout from "../components/Layout";
 import "./ReportarPlagio.css";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://registra-ip-server-0840.onrender.com";
 
 function ReportarPlagio() {
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ function ReportarPlagio() {
 
     if (descripcion.trim().length < 20) {
       nuevosErrores.push(
-        "La descripción debe contener al menos 20 caracteres."
+        "La descripciÃ³n debe contener al menos 20 caracteres."
       );
     }
 
@@ -42,7 +42,7 @@ function ReportarPlagio() {
       porcentajeSimilitud < 0 ||
       porcentajeSimilitud > 100
     ) {
-      nuevosErrores.push("El porcentaje de similitud no es válido.");
+      nuevosErrores.push("El porcentaje de similitud no es vÃ¡lido.");
     }
 
     setErrores(nuevosErrores);
@@ -75,7 +75,7 @@ function ReportarPlagio() {
         );
       }
 
-      // Conservar también el reporte de la Práctica 6.
+      // Conservar tambiÃ©n el reporte de la PrÃ¡ctica 6.
       const reporte = {
         id: `REP-${Date.now()}`,
         folioOriginal,
@@ -84,7 +84,7 @@ function ReportarPlagio() {
         motivo,
         descripcion: descripcion.trim(),
         fecha: new Date().toISOString(),
-        estado: "Pendiente de revisión",
+        estado: "Pendiente de revisiÃ³n",
         folioCaso: datos.folio
       };
 
@@ -113,7 +113,7 @@ function ReportarPlagio() {
       <Layout>
         <main className="reporte-contenedor">
           <section className="reporte-card">
-            <h1>No se encontró la información del reporte</h1>
+            <h1>No se encontrÃ³ la informaciÃ³n del reporte</h1>
             <p>
               Regresa al comparador y selecciona una obra para reportar.
             </p>
@@ -123,7 +123,7 @@ function ReportarPlagio() {
               className="reporte-btn-principal"
               onClick={() => navigate("/galeria")}
             >
-              Volver a la galería
+              Volver a la galerÃ­a
             </button>
           </section>
         </main>
@@ -140,13 +140,13 @@ function ReportarPlagio() {
             <>
               <header className="reporte-encabezado">
                 <span className="reporte-etiqueta">
-                  REGISTRA-IP / VERIFICACIÓN
+                  REGISTRA-IP / VERIFICACIÃ“N
                 </span>
 
                 <h1>Reporte de posible plagio</h1>
 
                 <p>
-                  Completa la información para solicitar una revisión
+                  Completa la informaciÃ³n para solicitar una revisiÃ³n
                   de las obras seleccionadas.
                 </p>
               </header>
@@ -181,11 +181,11 @@ function ReportarPlagio() {
                     onChange={(evento) => setMotivo(evento.target.value)}
                   >
                     <option value="">Selecciona un motivo</option>
-                    <option value="Similitud en el título">
-                      Similitud en el título
+                    <option value="Similitud en el tÃ­tulo">
+                      Similitud en el tÃ­tulo
                     </option>
-                    <option value="Similitud en la descripción">
-                      Similitud en la descripción
+                    <option value="Similitud en la descripciÃ³n">
+                      Similitud en la descripciÃ³n
                     </option>
                     <option value="Posible copia de contenido">
                       Posible copia de contenido
@@ -198,13 +198,13 @@ function ReportarPlagio() {
 
                 <div className="reporte-campo">
                   <label htmlFor="descripcion">
-                    Descripción del reporte *
+                    DescripciÃ³n del reporte *
                   </label>
 
                   <textarea
                     id="descripcion"
                     rows="5"
-                    placeholder="Explica por qué consideras que existe una posible similitud indebida entre las obras..."
+                    placeholder="Explica por quÃ© consideras que existe una posible similitud indebida entre las obras..."
                     value={descripcion}
                     onChange={(evento) =>
                       setDescripcion(evento.target.value)
@@ -212,7 +212,7 @@ function ReportarPlagio() {
                   />
 
                   <small>
-                    Mínimo 20 caracteres.
+                    MÃ­nimo 20 caracteres.
                   </small>
                 </div>
 
@@ -249,12 +249,12 @@ function ReportarPlagio() {
             </>
           ) : (
             <div className="reporte-exito">
-              <div className="reporte-exito-icono">✓</div>
+              <div className="reporte-exito-icono">âœ“</div>
 
               <h1>Reporte registrado</h1>
 
               <p>
-                El expediente se creó correctamente y quedó en estado
+                El expediente se creÃ³ correctamente y quedÃ³ en estado
                 Reportado.
               </p>
 
@@ -279,3 +279,4 @@ function ReportarPlagio() {
 }
 
 export default ReportarPlagio;
+
